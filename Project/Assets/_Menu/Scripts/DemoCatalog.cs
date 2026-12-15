@@ -92,9 +92,17 @@ namespace ProcGen.Menu
                 "planet: the walls of the volume stay empty, so the surface is always closed.",
                 "Sebastian Lague, \"Terraforming\"; Lorensen & Cline (1987)"),
 
-            new DemoInfo("05", "Procedural Planets", "Cube Sphere · Noise Layers", Planets,
-                "Planets built from a cube sphere with layered noise, craters and colour gradients by height.",
-                null, null, null, "Sebastian Lague, \"Procedural Planets\" and \"Solar System\""),
+            new DemoInfo("05", "Procedural Planets", "Cube Sphere · Craters · Quadtree LOD", Planets,
+                "Earth-like, Moon and alien planets from layered noise and power-law craters, drawn as quadtree patches built on worker threads, finer where the camera is close.",
+                "PL_Planets",
+                new[] { "Right drag: orbit  ·  Wheel: zoom down to the surface  ·  Middle drag: pan",
+                        "Right panel: planet, seed, cube mapping, patch size and level of detail",
+                        "Freeze the level of detail, then fly out to see the quadtree it chose" },
+                "Zoom toward the ground with the patches tinted by level: squares split in four as you approach and " +
+                "join again as you leave, while worker threads build them. Switch the cube mapping: the plain " +
+                "normalised cube makes cells near the corners five times smaller than in the middle; the spherified " +
+                "one keeps them within 1.3×. On the Moon, small craters vastly outnumber large ones, as on the real one.",
+                "Sebastian Lague, \"Procedural Planets\" and \"Solar System\"; Philip Nowell, \"Mapping a cube to a sphere\""),
 
             new DemoInfo("06", "Earth from Data", "Map Projections · Real Elevation", Planets,
                 "The real Earth built from elevation data, with map projections and country outlines.",

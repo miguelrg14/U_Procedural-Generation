@@ -16,7 +16,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 02 | Particle-based hydraulic erosion · mass accounting | Erosion | ✅ |
 | 03 | Marching squares · marching cubes · generated table | Isosurfaces | ✅ |
 | 04 | Editable density · GPU marching cubes · indirect draw | Terraforming | ✅ |
-| 05 | Cube sphere · noise layers | Procedural planets | Planned |
+| 05 | Cube sphere · power-law craters · quadtree LOD | Procedural planets | ✅ |
 | 06 | Map projections · elevation data | Earth from data | Planned |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
@@ -28,8 +28,10 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A hillshaded island map from six octaves of simplex noise, with its height profile and histogram](docs/media/01_heightmaps.png) | ![A noise terrain after 150,000 raindrops: rock channels cut down the slopes, sediment settled in the lowlands](docs/media/02_erosion.png) |
 | **03 · Isosurfaces (3D)** | **03 · Isosurfaces (2D)** |
 | ![A gyroid sheet meshed by marching cubes in its sampling box: closed, Euler characteristic −106](docs/media/03_isosurfaces_3d.png) | ![Marching squares contours of three metaballs over the sample grid, filled inside](docs/media/03_isosurfaces_2d.png) |
-| **04 · Terraforming** | |
-| ![A noisy planet with a dug crater and a raised ridge, meshed on the GPU; the panel shows 1.9 ms on the GPU against 130 ms on the CPU](docs/media/04_terraforming.png) | |
+| **04 · Terraforming** | **05 · Procedural Planets (Earth-like)** |
+| ![A noisy planet with a dug crater and a raised ridge, meshed on the GPU; the panel shows 1.9 ms on the GPU against 130 ms on the CPU](docs/media/04_terraforming.png) | ![An Earth-like planet with oceans flattened at sea level, green lowlands and rocky ridges](docs/media/05_planets_earth.png) |
+| **05 · Procedural Planets (Moon)** | |
+| ![A grey moon covered in craters of every size, a large one with a flat floor and raised rim](docs/media/05_planets_moon.png) | |
 
 ## Highlights
 
@@ -37,6 +39,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Hydraulic erosion (02).** Raindrops after Beyer (2015): each one follows the bilinear gradient with a little inertia, carries sediment up to a capacity of slope × speed × water, erodes over a weighted disc (so it cuts valleys, not one-cell pits: without the disc the deepest cut is 1.9× deeper) and fills pits when it climbs. Every unit of material is tracked: ground lost = sediment carried off the map, to 1e-7 relative. Two findings while measuring: the map border is a drain, and without a base level the cells beside it deepened to −300 after 300,000 droplets; renormalising the clipped brush at the border made it worse. A base level (the sea) fixes both. 2,000 droplets take about 44 ms on 256² in the Mono player.
 - **Isosurfaces (03).** Marching squares and marching cubes, with the 256-case triangle table *generated* at start-up rather than typed in: each cube face is contoured like a marching squares cell, walked counter-clockwise from outside so every segment has the inside on its left; the segments chain into loops through the shared edges, and each loop is triangulated so that no diagonal lies on a cube face. That last rule matters: with a plain fan, 8 of 200 random fields gave meshes that were not closed, because a neighbouring cube could draw the same face diagonal. Now every mesh is checked live: open edges, wrongly wound edges and the Euler characteristic (2 for a sphere, 4 for two, −106 for the gyroid). A sphere of radius 0.7 on 40³ cells comes out within 0.2 % of its exact area and volume. 2D adds three saddle rules and filled convex pieces; the scene paints the field with the mouse. Checking the mesh topology at first took 70 s for 150,000 triangles: `long.GetHashCode` xors the two halves of an (a, b) edge key, so nearly every key collided; a multiplicative hash brought it to milliseconds.
 - **Terraforming (04).** A 128³ density volume on the GPU, remeshed in full by a compute shader after every brush stroke, using the table demo 03 generates (uploaded as a buffer). Triangles go to an append buffer and are drawn straight from it: one instance per triangle, three vertices each, with the instance count copied into the draw arguments by the GPU, so the CPU never touches the mesh. The mouse needs the surface on the CPU, so every stroke is applied twice, by the kernel and by a CPU copy the ray is marched through; a test reads the GPU volume back and finds both within 1e-5. Another test finds the GPU and demo 03's CPU code produce the same number of triangles. Measured: one remesh takes 1.9 ms on a GTX 1660 Ti (with a blocking read back) against 130 ms on the CPU, for 60,000 triangles.
+- **Procedural planets (05).** Each cube face is a quadtree: a square splits in four while the camera is closer than a few times its width on the sphere, and the leaves become 32² patches built on worker threads (a missing patch is covered by its nearest built ancestor until it arrives). Patches sample one extra ring of heights, so their normals agree across patch and cube-face borders, and a skirt hides the cracks between levels. The cube is mapped to the sphere by the "spherify" formula: measured on a 64² grid, the largest cell is 1.29× the smallest, against 5.03× for plain normalisation. Shape: continents from 3D fBm, ridged mountains only above the sea, hills, and craters with a flat floor (a smooth max) and a Gaussian rim, sized by inverting a truncated power law N(>r) ∝ r^−2.2 so small craters vastly outnumber large ones. Earth-like, Moon (600 craters) and alien presets.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `ProcGen.Shared`, and keeps its logic in plain C# under `Scripts/Core` so the EditMode tests run it directly.
 
 ## Tests
@@ -47,6 +50,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `ProcGen.Erosion.Tests` | The mass balance closes (ground lost = carried off = eroded − deposited); the gradient is the slope of the bilinear surface; a droplet cuts only downhill of its start, along its path; flat ground does not change; the brush makes shallower cuts than single cells; nothing is cut below the base level and no NaN appears; the same seed erodes the same way |
 | `ProcGen.Isosurfaces.Tests` | The generated table has the known shapes (corner, edge, face) and uses only crossed edges; 200 random sealed fields all give closed, consistently wound meshes; a sphere is one blob (Euler 2) within 1 % of its area and volume, with vertices on it; normals and winding point outward (only interpolation slivers fold); two spheres give Euler 4 and the gyroid far below 0; a removed triangle shows as 3 open edges; an unsealed field is open at the walls; marching squares gets a circle's length and area within 0.2 %, chains into loops with the inside on the left, and the saddle rule decides whether two corners join |
 | `ProcGen.Terraforming.Tests` | The brush only changes samples inside its ball and never the walls; densities stay clamped; a ray hits the sphere at its radius with an outward normal and misses when it should; digging moves the hit inward; the mesh stays closed after raising ground into the wall; on the GPU (skipped without compute shaders), the triangle count equals the CPU's and the brush kernel matches the CPU brush |
+| `ProcGen.Planets.Tests` | Face frames are right-handed; spherify keeps cells within 1.35× (normalise over 4.5×); faces meet without seams; LOD leaves cover the six faces exactly once and are deeper under the camera than opposite it, six from far away; patches face outward and sit at 1 + height; side-by-side patches share their edge and their normals; an ocean is flat at sea level; craters have a flat floor and a raised rim and fade to nothing; crater sizes follow the power law; the same seed gives the same planet |
 
 ## How to run
 
@@ -72,6 +76,7 @@ Project/                        Unity project
     02_Erosion/                 Hydraulic erosion
     03_Isosurfaces/             Marching squares and marching cubes
     04_Terraforming/            Editable density with GPU marching cubes
+    05_Planets/                 Cube-sphere planets with quadtree LOD
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
 ```

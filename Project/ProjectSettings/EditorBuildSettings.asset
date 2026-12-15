@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/04_Terraforming/Scenes/TF_Terraforming.unity
     guid: 25d26860af5922046acffb4808a9967b
+  - enabled: 1
+    path: Assets/05_Planets/Scenes/PL_Planets.unity
+    guid: 186d32099c2b06c4a9f55223ed12a1b4
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
