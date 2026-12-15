@@ -52,8 +52,18 @@ namespace ProcGen.Menu
                 "Inigo Quilez, \"Domain warping\"; Sebastian Lague, \"Procedural Landmass Generation\""),
 
             new DemoInfo("02", "Hydraulic Erosion", "Particle Erosion", Terrain,
-                "Thousands of raindrops carve valleys and deposit sediment on a heightmap, on the CPU and then on the GPU.",
-                null, null, null, "Sebastian Lague, \"Hydraulic Erosion\" and \"Erosion Demo\"; Hans Theobald Beyer, erosion thesis"),
+                "Hundreds of thousands of raindrops carve valleys and deposit sediment on a noise heightmap, with every gram of material accounted for.",
+                "ER_Erosion",
+                new[] { "Right panel: terrain seed and frequency, rain rate, droplet settings and view",
+                        "Space: start or stop the rain  ·  R: new terrain",
+                        "View: hillshaded terrain, change map (red eroded, blue deposited) or grayscale",
+                        "Wheel: zoom  ·  Middle drag: pan  ·  Shift + R: reset the view" },
+                "Watch the change map while it rains: red channels are cut down the slopes and blue fans of sediment " +
+                "spread where the water slows. The accounting shows that what the ground loses is exactly what the " +
+                "droplets deposit plus what they carry off the map. Set the erosion radius to 0 and the water digs " +
+                "narrow pits instead of valleys.",
+                "Hans Theobald Beyer, \"Implementation of a method for hydraulic erosion\" (2015); " +
+                "Sebastian Lague, \"Hydraulic Erosion\""),
 
             new DemoInfo("03", "Marching Squares & Cubes", "Isosurfaces", Volumes,
                 "A density field turned into a mesh, first in 2D and then in 3D, with interpolated edges.",
