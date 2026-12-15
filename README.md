@@ -14,7 +14,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 |---|-----------|------|--------|
 | 01 | Value · Perlin · simplex noise · fBm · domain warping | Noise heightmaps | ✅ |
 | 02 | Particle-based hydraulic erosion · mass accounting | Erosion | ✅ |
-| 03 | Marching squares · marching cubes | Isosurfaces | Planned |
+| 03 | Marching squares · marching cubes · generated table | Isosurfaces | ✅ |
 | 04 | Editable SDF · GPU marching cubes | Terraforming | Planned |
 | 05 | Cube sphere · noise layers | Procedural planets | Planned |
 | 06 | Map projections · elevation data | Earth from data | Planned |
@@ -26,11 +26,14 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | **01 · Noise Heightmaps** | **02 · Hydraulic Erosion** |
 |---|---|
 | ![A hillshaded island map from six octaves of simplex noise, with its height profile and histogram](docs/media/01_heightmaps.png) | ![A noise terrain after 150,000 raindrops: rock channels cut down the slopes, sediment settled in the lowlands](docs/media/02_erosion.png) |
+| **03 · Isosurfaces (3D)** | **03 · Isosurfaces (2D)** |
+| ![A gyroid sheet meshed by marching cubes in its sampling box: closed, Euler characteristic −106](docs/media/03_isosurfaces_3d.png) | ![Marching squares contours of three metaballs over the sample grid, filled inside](docs/media/03_isosurfaces_2d.png) |
 
 ## Highlights
 
 - **Noise heightmaps (01).** Three 2D noises written from their definitions, all seeded and scaled to [−1, 1]: value noise (random heights blended with a quintic fade), Perlin gradient noise (zero on the lattice) and simplex noise (a skewed triangular lattice; measured over 400,000 points, its raw sum peaks at ±0.0101, hence the scale of 99 for unit gradients). They are layered as fBm divided by the sum of amplitudes, so any number of octaves stays in range, with ridges (1 − |n|), Quilez-style domain warping and a smooth island falloff. The map is hillshaded from its own slopes; the panel shows the height profile across the map and the histogram of heights, and a compare view puts the three noises side by side. 256² with six octaves takes about 40 ms with Parallel.For.
 - **Hydraulic erosion (02).** Raindrops after Beyer (2015): each one follows the bilinear gradient with a little inertia, carries sediment up to a capacity of slope × speed × water, erodes over a weighted disc (so it cuts valleys, not one-cell pits: without the disc the deepest cut is 1.9× deeper) and fills pits when it climbs. Every unit of material is tracked: ground lost = sediment carried off the map, to 1e-7 relative. Two findings while measuring: the map border is a drain, and without a base level the cells beside it deepened to −300 after 300,000 droplets; renormalising the clipped brush at the border made it worse. A base level (the sea) fixes both. 2,000 droplets take about 44 ms on 256² in the Mono player.
+- **Isosurfaces (03).** Marching squares and marching cubes, with the 256-case triangle table *generated* at start-up rather than typed in: each cube face is contoured like a marching squares cell, walked counter-clockwise from outside so every segment has the inside on its left; the segments chain into loops through the shared edges, and each loop is triangulated so that no diagonal lies on a cube face. That last rule matters: with a plain fan, 8 of 200 random fields gave meshes that were not closed, because a neighbouring cube could draw the same face diagonal. Now every mesh is checked live: open edges, wrongly wound edges and the Euler characteristic (2 for a sphere, 4 for two, −106 for the gyroid). A sphere of radius 0.7 on 40³ cells comes out within 0.2 % of its exact area and volume. 2D adds three saddle rules and filled convex pieces; the scene paints the field with the mouse. Checking the mesh topology at first took 70 s for 150,000 triangles: `long.GetHashCode` xors the two halves of an (a, b) edge key, so nearly every key collided; a multiplicative hash brought it to milliseconds.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `ProcGen.Shared`, and keeps its logic in plain C# under `Scripts/Core` so the EditMode tests run it directly.
 
 ## Tests
@@ -39,6 +42,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 |----------|----------------|
 | `ProcGen.Heightmaps.Tests` | Every noise stays in [−1, 1] and uses most of it; Perlin is zero on the lattice; value noise interpolates its lattice values; seeds are deterministic; every noise is continuous; fBm stays in range for any octave count; more octaves add fine detail (measured 0.023 → 0.039); without warp or island the map is plain fBm; the falloff is 0 inside and rises to 1 at the edges; an island sinks to −1 at the border |
 | `ProcGen.Erosion.Tests` | The mass balance closes (ground lost = carried off = eroded − deposited); the gradient is the slope of the bilinear surface; a droplet cuts only downhill of its start, along its path; flat ground does not change; the brush makes shallower cuts than single cells; nothing is cut below the base level and no NaN appears; the same seed erodes the same way |
+| `ProcGen.Isosurfaces.Tests` | The generated table has the known shapes (corner, edge, face) and uses only crossed edges; 200 random sealed fields all give closed, consistently wound meshes; a sphere is one blob (Euler 2) within 1 % of its area and volume, with vertices on it; normals and winding point outward (only interpolation slivers fold); two spheres give Euler 4 and the gyroid far below 0; a removed triangle shows as 3 open edges; an unsealed field is open at the walls; marching squares gets a circle's length and area within 0.2 %, chains into loops with the inside on the left, and the saddle rule decides whether two corners join |
 
 ## How to run
 
@@ -62,6 +66,7 @@ Project/                        Unity project
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
     01_Heightmaps/              Noise heightmaps
     02_Erosion/                 Hydraulic erosion
+    03_Isosurfaces/             Marching squares and marching cubes
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
 ```
@@ -70,6 +75,7 @@ docs/media/                     Screenshots for this README
 
 - Ken Perlin, "Improving Noise" (SIGGRAPH 2002); Stefan Gustavson, "Simplex noise demystified" (2005); Inigo Quilez, "Domain warping": demo 01.
 - Hans Theobald Beyer, "Implementation of a method for hydraulic erosion" (TU München, 2015): demo 02.
+- William Lorensen and Harvey Cline, "Marching Cubes" (SIGGRAPH 1987); Paul Bourke, "Polygonising a scalar field": demo 03.
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 
 All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).

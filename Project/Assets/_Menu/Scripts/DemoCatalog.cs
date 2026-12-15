@@ -66,8 +66,18 @@ namespace ProcGen.Menu
                 "Sebastian Lague, \"Hydraulic Erosion\""),
 
             new DemoInfo("03", "Marching Squares & Cubes", "Isosurfaces", Volumes,
-                "A density field turned into a mesh, first in 2D and then in 3D, with interpolated edges.",
-                null, null, null, "Sebastian Lague, \"Marching Cubes\"; Lorensen & Cline (1987)"),
+                "A scalar field turned into contours and meshes, with a marching cubes table generated at start-up and checks that every mesh is closed.",
+                "IS_Isosurfaces",
+                new[] { "Tab or the toolbar: 2D marching squares or 3D marching cubes",
+                        "2D: left drag paints the field, Shift + left drag erases, C clears",
+                        "3D: right drag orbits, wheel zooms, middle drag pans",
+                        "Right panel: field, iso level, resolution, interpolation, saddle rule" },
+                "In 2D, switch the saddle rule and watch two blobs merge or split in the ambiguous cells; turn off " +
+                "interpolation and the contour snaps to the middle of every edge. In 3D the panel counts open and " +
+                "wrongly wound edges, which stay at zero when the surface is closed at the box, and the Euler " +
+                "characteristic: 2 for one blob, far below zero for the gyroid's tunnels. Back faces show in red.",
+                "Lorensen & Cline, \"Marching Cubes\" (1987); Paul Bourke, \"Polygonising a scalar field\"; " +
+                "Sebastian Lague, \"Marching Cubes\""),
 
             new DemoInfo("04", "Terraforming", "Editable SDF · GPU Marching Cubes", Volumes,
                 "Dig and build on a planet whose surface is regenerated in chunks as the density field changes.",
