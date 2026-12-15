@@ -16,9 +16,10 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 
 | # | Demo | Referencia | Qué aporto yo |
 |---|------|------------|---------------|
-| 01 | Heightmaps | Lague, *Procedural Landmass Generation*; Quilez | Domain warping, comparativa de ruidos |
+| 01 ✅ | Heightmaps | Lague, *Procedural Landmass Generation*; Perlin; Gustavson; Quilez | Tres ruidos escritos desde cero, histogramas comparados, warping, isla |
 | 02 | Erosión hidráulica | Lague, *Hydraulic-Erosion* (`R18`), *Erosion-Demo* (`R12`) | Versión GPU, medir cuánto material se mueve |
 | 03 | Marching squares/cubes | Lague, *Marching-Cubes* (`R21`) | 2D y 3D, tests de malla cerrada |
 | 04 | Terraforming | Lague, *Terraforming* (`R42`) | Chunks regenerados por zonas |
 | 05 | Planetas procedurales | Lague, *Procedural Planets*, *Solar-System* (`R36`) | Cráteres, LOD |
 | 06 | La Tierra con datos reales | Lague, *Geographical-Adventures* (`R17`) | Varias proyecciones comparadas |
+- [01 · Heightmaps](01_Heightmaps.md)

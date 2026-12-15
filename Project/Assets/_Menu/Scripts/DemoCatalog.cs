@@ -38,8 +38,18 @@ namespace ProcGen.Menu
         public static readonly DemoInfo[] Demos =
         {
             new DemoInfo("01", "Noise Heightmaps", "Fractal Noise", Terrain,
-                "Perlin and simplex noise layered into fractal terrain, with domain warping and falloff maps.",
-                null, null, null, "Sebastian Lague, \"Procedural Landmass Generation\"; Inigo Quilez, articles on noise and domain warping"),
+                "Value, Perlin and simplex noise written from scratch and layered into fractal terrain, with ridges, domain warping and an island falloff.",
+                "HM_Heightmaps",
+                new[] { "Right panel: noise, seed, frequency, octaves, persistence, lacunarity, ridges, warp and island",
+                        "N: new seed",
+                        "View: hillshaded terrain, grayscale, or the three noises side by side",
+                        "Wheel: zoom  ·  Middle drag: pan  ·  Shift + R: reset the view" },
+                "Compare the histograms: value noise spreads its heights widely, Perlin piles them near zero, and " +
+                "simplex sits between with the fewest grid artefacts. Each octave adds detail at twice the frequency " +
+                "and half the height; ridges fold the noise into mountain chains, and domain warping bends the whole " +
+                "map like a fluid. The line across the map is the profile drawn under the panel.",
+                "Ken Perlin, \"Improving Noise\" (2002); Stefan Gustavson, \"Simplex noise demystified\" (2005); " +
+                "Inigo Quilez, \"Domain warping\"; Sebastian Lague, \"Procedural Landmass Generation\""),
 
             new DemoInfo("02", "Hydraulic Erosion", "Particle Erosion", Terrain,
                 "Thousands of raindrops carve valleys and deposit sediment on a heightmap, on the CPU and then on the GPU.",
