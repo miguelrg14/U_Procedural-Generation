@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/03_Isosurfaces/Scenes/IS_Isosurfaces.unity
     guid: 5a193673e2412084e88ef195b01cebac
+  - enabled: 1
+    path: Assets/04_Terraforming/Scenes/TF_Terraforming.unity
+    guid: 25d26860af5922046acffb4808a9967b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

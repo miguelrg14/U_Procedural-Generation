@@ -79,9 +79,18 @@ namespace ProcGen.Menu
                 "Lorensen & Cline, \"Marching Cubes\" (1987); Paul Bourke, \"Polygonising a scalar field\"; " +
                 "Sebastian Lague, \"Marching Cubes\""),
 
-            new DemoInfo("04", "Terraforming", "Editable SDF · GPU Marching Cubes", Volumes,
-                "Dig and build on a planet whose surface is regenerated in chunks as the density field changes.",
-                null, null, null, "Sebastian Lague, \"Terraforming\""),
+            new DemoInfo("04", "Terraforming", "Editable Density · GPU Marching Cubes", Volumes,
+                "Dig and raise the ground of a noisy planet; a compute shader remeshes the whole 128³ volume after every stroke and draws it without the CPU ever seeing the mesh.",
+                "TF_Terraforming",
+                new[] { "Left drag: raise the ground  ·  Shift + left drag: dig",
+                        "[ and ]: brush radius  ·  R: new planet",
+                        "Right drag: orbit  ·  Wheel: zoom  ·  Middle drag: pan",
+                        "Right panel: planet noise, brush, and a GPU vs CPU timing" },
+                "The brush is applied twice, to the density on the GPU and to a copy on the CPU that the mouse ray " +
+                "is marched through, and a test checks both copies stay equal. Press the timing button to see one " +
+                "full remesh on the GPU next to the same marching cubes run on the CPU by demo 03. Dig through the " +
+                "planet: the walls of the volume stay empty, so the surface is always closed.",
+                "Sebastian Lague, \"Terraforming\"; Lorensen & Cline (1987)"),
 
             new DemoInfo("05", "Procedural Planets", "Cube Sphere · Noise Layers", Planets,
                 "Planets built from a cube sphere with layered noise, craters and colour gradients by height.",

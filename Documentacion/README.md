@@ -19,9 +19,10 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 01 ✅ | Heightmaps | Lague, *Procedural Landmass Generation*; Perlin; Gustavson; Quilez | Tres ruidos escritos desde cero, histogramas comparados, warping, isla |
 | 02 ✅ | Erosión hidráulica | Beyer (2015); Lague, *Hydraulic-Erosion* (`R18`), *Erosion-Demo* (`R12`) | Contabilidad de masa exacta, mapa de cambios, nivel de base contra pozos sin fondo |
 | 03 ✅ | Marching squares/cubes | Lorensen & Cline; Bourke; Lague, *Marching-Cubes* (`R21`) | Tabla generada, no copiada; tests de malla cerrada, Euler, área y volumen |
-| 04 | Terraforming | Lague, *Terraforming* (`R42`) | Chunks regenerados por zonas |
+| 04 ✅ | Terraforming | Lague, *Terraforming* (`R42`) | Malla dibujada sin pasar por la CPU; copia CPU espejo verificada; GPU vs CPU medido |
 | 05 | Planetas procedurales | Lague, *Procedural Planets*, *Solar-System* (`R36`) | Cráteres, LOD |
 | 06 | La Tierra con datos reales | Lague, *Geographical-Adventures* (`R17`) | Varias proyecciones comparadas |
 - [01 · Heightmaps](01_Heightmaps.md)
 - [02 · Erosión](02_Erosion.md)
 - [03 · Isosuperficies](03_Isosurfaces.md)
+- [04 · Terraforming](04_Terraforming.md)
