@@ -23,5 +23,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/05_Planets/Scenes/PL_Planets.unity
     guid: 186d32099c2b06c4a9f55223ed12a1b4
+  - enabled: 1
+    path: Assets/06_Earth/Scenes/EA_Earth.unity
+    guid: 3a2bbe297aecf844cb08a840287e7492
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

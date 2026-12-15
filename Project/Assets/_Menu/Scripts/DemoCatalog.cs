@@ -105,8 +105,18 @@ namespace ProcGen.Menu
                 "Sebastian Lague, \"Procedural Planets\" and \"Solar System\"; Philip Nowell, \"Mapping a cube to a sphere\""),
 
             new DemoInfo("06", "Earth from Data", "Map Projections · Real Elevation", Planets,
-                "The real Earth built from elevation data, with map projections and country outlines.",
-                null, null, null, "Sebastian Lague, \"Geographical Adventures\""),
+                "NASA elevation and Natural Earth borders through seven projections, with Tissot ellipses and the distortion of each map measured.",
+                "EA_Earth",
+                new[] { "Right panel: projection, overlays, globe centre",
+                        "Globe and azimuthal: left drag turns the Earth",
+                        "Point at the map to read position, height and the local scale",
+                        "Wheel: zoom  ·  Middle drag: pan  ·  Shift + R: reset the view" },
+                "Watch Greenland and Congo, outlined in orange: about the same size on the globe (0.94 : 1), yet on " +
+                "Mercator Greenland looks fifteen times larger. The Tissot ellipses are 5° circles on the globe: " +
+                "Mercator keeps them round but swells them toward the poles; Lambert, Mollweide and Equal Earth " +
+                "keep their area but squash them. No flat map keeps both.",
+                "NASA Visible Earth topography; Natural Earth; Šavrič, Patterson & Jenny, \"The Equal Earth map projection\" (2018); " +
+                "John Snyder, \"Map Projections: A Working Manual\" (1987); Sebastian Lague, \"Geographical Adventures\""),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
