@@ -17,15 +17,17 @@ namespace ProcGen.Menu
         public const string Terrain = "Terrain";
         public const string Volumes = "Volumes";
         public const string Planets = "Planets";
+        public const string Maps = "Maps";
 
         /// <summary> Groups shown in the menu, in order </summary>
-        public static readonly string[] Categories = { Terrain, Volumes, Planets };
+        public static readonly string[] Categories = { Terrain, Volumes, Planets, Maps };
 
         public static string CategoryBlurb(string category) => category switch
         {
             Terrain => "Heightmaps from noise, shaped by water",
             Volumes => "Shapes defined by a density field instead of a height",
-            _ => "Whole worlds, from a sphere to real geography",
+            Planets => "Whole worlds, from a sphere to real geography",
+            _ => "Grids of cells built by rules: biomes, caves and road networks",
         };
 
         public static Color CategoryColor(string category) => category switch
@@ -117,6 +119,14 @@ namespace ProcGen.Menu
                 "keep their area but squash them. No flat map keeps both.",
                 "NASA Visible Earth topography; Natural Earth; Šavrič, Patterson & Jenny, \"The Equal Earth map projection\" (2018); " +
                 "John Snyder, \"Map Projections: A Working Manual\" (1987); Sebastian Lague, \"Geographical Adventures\""),
+
+            new DemoInfo("07", "Map Generators", "Noise · Automata · WFC", Maps,
+                "Three ways to make a map from rules instead of drawing it, on one grid: fractal noise cut into biomes (each cell on its own), a cellular automaton that smooths random rock into caves (each cell copies its neighbours), and wave function collapse laying 16 road tiles so every road connects (each choice rules out what can't fit next to it).",
+                "MG_MapGenerators",
+                new[] { "Right panel: pick the generator and turn its knobs", "Caves and WFC: play, pause or step them", "Point at a cell to read its height, neighbours or remaining tiles" },
+                "In WFC the glowing blue front is the lowest entropy: the next choice is always next to what is already built. " +
+                "In Caves, move the initial rock across 40% and 52% and watch the caverns join into one or break into pockets.",
+                "Maxim Gumin, \"WaveFunctionCollapse\" (2016); Ken Perlin, \"An Image Synthesizer\" (1985); cave automata as popularised on RogueBasin"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

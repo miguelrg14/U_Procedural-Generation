@@ -1,0 +1,17 @@
+{
+    "name": "ProcGen.MapGenerators",
+    "rootNamespace": "ProcGen.MapGenerators",
+    "references": [
+        "ProcGen.Shared",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

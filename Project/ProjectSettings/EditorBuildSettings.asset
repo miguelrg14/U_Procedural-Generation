@@ -26,5 +26,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/06_Earth/Scenes/EA_Earth.unity
     guid: 3a2bbe297aecf844cb08a840287e7492
+  - enabled: 1
+    path: Assets/07_MapGenerators/Scenes/MG_MapGenerators.unity
+    guid: 4c6f1cc8e2326d84083950451631f619
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

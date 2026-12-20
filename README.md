@@ -4,7 +4,7 @@
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Procedural generation written from scratch in Unity (C#, URP): noise terrain, erosion, isosurfaces, editable planets and the real Earth from data. All in one project, all started from one menu.
+Procedural generation written from scratch in Unity (C#, URP): noise terrain, erosion, isosurfaces, editable planets, the real Earth from data and three classic map generators. All in one project, all started from one menu.
 
 Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague's Coding Adventures. I write it again from zero with my own architecture, tests and measurements, and add something the original does not have.
 
@@ -18,6 +18,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 04 | Editable density · GPU marching cubes · indirect draw | Terraforming | ✅ |
 | 05 | Cube sphere · power-law craters · quadtree LOD | Procedural planets | ✅ |
 | 06 | Real elevation and borders · seven map projections · Tissot | Earth from data | ✅ |
+| 07 | Noise · Cellular automata · Wave function collapse | Map generators | ✅ |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -34,6 +35,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A grey moon covered in craters of every size, a large one with a flat floor and raised rim](docs/media/05_planets_moon.png) | ![The real Earth on a Mollweide map: shaded NASA elevation, Natural Earth borders and Tissot ellipses squashed toward the poles](docs/media/06_earth_mollweide.png) |
 | **06 · Earth (Mercator)** | **06 · Earth (globe)** |
 | ![The same data on Mercator: round Tissot circles that swell toward the poles, Greenland as large as Africa looks](docs/media/06_earth_mercator.png) | ![An orthographic globe centred on Europe and Africa, with country outlines and the graticule](docs/media/06_earth_globe.png) |
+| **07 · Map Generators (noise)** | **07 · Map Generators (WFC)** |
+| ![An island of fractal noise cut into water, sand, grass, forest and mountain, with the share of each biome in the panel](docs/media/07_map_generators_noise.png) | ![A road network half built by wave function collapse: the glowing blue front is where the fewest tiles are left](docs/media/07_map_generators_wfc.png) |
 
 ## Highlights
 
@@ -43,6 +46,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Terraforming (04).** A 128³ density volume on the GPU, remeshed in full by a compute shader after every brush stroke, using the table demo 03 generates (uploaded as a buffer). Triangles go to an append buffer and are drawn straight from it: one instance per triangle, three vertices each, with the instance count copied into the draw arguments by the GPU, so the CPU never touches the mesh. The mouse needs the surface on the CPU, so every stroke is applied twice, by the kernel and by a CPU copy the ray is marched through; a test reads the GPU volume back and finds both within 1e-5. Another test finds the GPU and demo 03's CPU code produce the same number of triangles. Measured: one remesh takes 1.9 ms on a GTX 1660 Ti (with a blocking read back) against 130 ms on the CPU, for 60,000 triangles.
 - **Procedural planets (05).** Each cube face is a quadtree: a square splits in four while the camera is closer than a few times its width on the sphere, and the leaves become 32² patches built on worker threads (a missing patch is covered by its nearest built ancestor until it arrives). Patches sample one extra ring of heights, so their normals agree across patch and cube-face borders, and a skirt hides the cracks between levels. The cube is mapped to the sphere by the "spherify" formula: measured on a 64² grid, the largest cell is 1.29× the smallest, against 5.03× for plain normalisation. Shape: continents from 3D fBm, ridged mountains only above the sea, hills, and craters with a flat floor (a smooth max) and a Gaussian rim, sized by inverting a truncated power law N(>r) ∝ r^−2.2 so small craters vastly outnumber large ones. Earth-like, Moon (600 craters) and alien presets.
 - **Earth from data (06).** NASA Visible Earth topography (box-averaged to 1024 × 512) and Natural Earth 1:110m borders, both public domain, packed into two small binary files by a console tool in `Tools/EarthData`. Seven projections are written forward and inverse: plate carrée, Mercator, Lambert cylindrical equal-area, Mollweide (Newton on 2θ + sin 2θ = π sin φ), Equal Earth, orthographic and azimuthal equidistant. The map is drawn by inverting every pixel back to longitude and latitude; borders, graticule and Tissot ellipses go the other way. Each ellipse comes from the singular values of the projection's Jacobian, so the panel measures area scale and angle distortion instead of asserting them: Greenland and Congo are 0.94 : 1 on the sphere, 0.94 on the equal-area maps and 15.4 on Mercator.
+- **Map generators (07).** Three ways to make a map from rules on one grid: fractal Perlin noise cut into biomes (every cell on its own), a cellular automaton that smooths random rock into caves (every cell copies its neighbours) and wave function collapse with 16 road tiles (the lowest-entropy cell is fixed and the tiles that no longer fit are propagated away, so every road connects). Moved here from U_AI_Cookbook, where it started as a university assignment.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `ProcGen.Shared`, and keeps its logic in plain C# under `Scripts/Core` so the EditMode tests run it directly.
 
 ## Tests
@@ -55,6 +59,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `ProcGen.Terraforming.Tests` | The brush only changes samples inside its ball and never the walls; densities stay clamped; a ray hits the sphere at its radius with an outward normal and misses when it should; digging moves the hit inward; the mesh stays closed after raising ground into the wall; on the GPU (skipped without compute shaders), the triangle count equals the CPU's and the brush kernel matches the CPU brush |
 | `ProcGen.Planets.Tests` | Face frames are right-handed; spherify keeps cells within 1.35× (normalise over 4.5×); faces meet without seams; LOD leaves cover the six faces exactly once and are deeper under the camera than opposite it, six from far away; patches face outward and sit at 1 + height; side-by-side patches share their edge and their normals; an ocean is flat at sea level; craters have a flat floor and a raised rim and fade to nothing; crater sizes follow the power law; the same seed gives the same planet |
 | `ProcGen.Earth.Tests` | Every projection round-trips forward and inverse to 1e-9; known values (Mercator at 45°, Mollweide pole, Equal Earth extents, the hidden far side of the globe); Lambert, Mollweide and Equal Earth keep area 1 everywhere; Mercator is conformal with area 1 / cos²φ; plate carrée stretches 2× at 60°; the data puts sea in the mid-Atlantic and mountains in the Himalaya and the Altiplano; Greenland and Congo come out within 3 % of their official areas, equal-area maps keep their ratio within 1 % and Mercator inflates it over 10× |
+| `ProcGen.MapGenerators.Tests` | WFC always finishes with every road connected and starts with every tile everywhere; an observation propagates to the neighbours; tiles fit only on matching sides; entropy is zero only on decided cells; same seed, same map; noise is deterministic, in range, has every biome and an island has water on its border; the automaton removes isolated cells |
 
 ## How to run
 
@@ -82,6 +87,7 @@ Project/                        Unity project
     04_Terraforming/            Editable density with GPU marching cubes
     05_Planets/                 Cube-sphere planets with quadtree LOD
     06_Earth/                   Real elevation and borders through map projections
+    07_MapGenerators/           Noise biomes, cave automaton and wave function collapse
 Documentacion/                  Study notes for each demo (Spanish)
 Tools/EarthData/                Console tool that builds the Earth data files from the public-domain sources
 docs/media/                     Screenshots for this README
@@ -93,6 +99,7 @@ docs/media/                     Screenshots for this README
 - Hans Theobald Beyer, "Implementation of a method for hydraulic erosion" (TU München, 2015): demo 02.
 - William Lorensen and Harvey Cline, "Marching Cubes" (SIGGRAPH 1987); Paul Bourke, "Polygonising a scalar field": demo 03.
 - NASA Visible Earth, "Topography" (public domain); Natural Earth, 1:110m Admin 0 countries (public domain); Bojan Šavrič, Tom Patterson and Bernhard Jenny, "The Equal Earth map projection" (2018); John Snyder, "Map Projections: A Working Manual" (USGS, 1987): demo 06.
+- Maxim Gumin, [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse) (2016); Ken Perlin, "An Image Synthesizer" (SIGGRAPH 1985): demo 07 (my own implementation, with simple tiles).
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 
 All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).
