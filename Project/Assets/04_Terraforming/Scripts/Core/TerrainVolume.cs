@@ -2,6 +2,7 @@
 using System;
 using System.Numerics;
 using ProcGen.Isosurfaces;
+using ProcGen.Shared;
 
 namespace ProcGen.Terraforming
 {
@@ -78,7 +79,7 @@ namespace ProcGen.Terraforming
             if (box.IsEmpty) return box;
             var values = Field.Values;
             float clamp = Clamp;
-            System.Threading.Tasks.Parallel.For(0, box.SizeZ, dz =>
+            Threads.For(0, box.SizeZ, dz =>
             {
                 int k = box.Z + dz;
                 for (int j = box.Y; j < box.Y + box.SizeY; j++)

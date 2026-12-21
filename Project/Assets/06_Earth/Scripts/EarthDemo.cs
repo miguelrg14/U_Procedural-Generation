@@ -1,7 +1,6 @@
 // Miguel Rodríguez Gallego
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using UnityEngine;
 using ProcGen.Shared;
 
@@ -78,7 +77,7 @@ namespace ProcGen.Earth
                 (0.70f, new Color(0.55f, 0.5f, 0.48f)),
                 (0.85f, new Color(0.95f, 0.95f, 0.97f)),
             };
-            Parallel.For(0, h, y =>
+            Threads.For(0, h, y =>
             {
                 double lat = 90 - (y + 0.5) * 180.0 / h;
                 double cosLat = Math.Max(0.05, Math.Cos(lat * Deg));
@@ -145,7 +144,7 @@ namespace ProcGen.Earth
             var pixels = map.Pixels;
             var p = projection;
             var empty = new Color32(9, 11, 17, 255); // the texture is opaque: off-map pixels take the background colour
-            Parallel.For(0, ph, j =>
+            Threads.For(0, ph, j =>
             {
                 double y = -eh + (j + 0.5) / ph * 2 * eh;
                 for (int i = 0; i < pw; i++)

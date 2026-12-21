@@ -137,10 +137,11 @@ namespace ProcGen.Planets
             // Ask the workers for missing patches, nearest first by depth (the coarse ones are needed to fill gaps)
             int frame = Time.frameCount;
             int started = 0;
+            int perFrame = Threads.Available ? 48 : 4; // on a single thread each patch comes out of this frame
             foreach (var key in leaves)
             {
                 if (cache.TryGetValue(key, out var e)) { e.LastUsed = frame; continue; }
-                if (pending.Contains(key) || started >= 48 || pending.Count >= 96) continue;
+                if (pending.Contains(key) || started >= perFrame || pending.Count >= 96) continue;
                 pending.Add(key);
                 started++;
                 int gen = generation;
@@ -148,13 +149,14 @@ namespace ProcGen.Planets
                 int res = resolution;
                 var map = mapping;
                 float sea = settings.HasOcean ? 0f : float.NegativeInfinity;
-                Task.Run(() =>
+                Threads.Run(() =>
                 {
                     var watch = Stopwatch.StartNew();
                     var patch = PlanetPatch.Build(key, res, s, Radius, map, sea);
                     patch.BuildMs = watch.Elapsed.TotalMilliseconds;
                     patch.Generation = gen;
                     finished.Enqueue(patch);
+                    return patch;
                 });
             }
 

@@ -1,6 +1,6 @@
 // Miguel Rodríguez Gallego
 using System;
-using System.Threading.Tasks;
+using ProcGen.Shared;
 
 namespace ProcGen.Heightmaps
 {
@@ -83,7 +83,7 @@ namespace ProcGen.Heightmaps
         public static (float min, float max) Generate(HeightmapSettings s, float[] heights, int width, int height)
         {
             var noise = new Noise2D(s.Seed);
-            Parallel.For(0, height, j =>
+            Threads.For(0, height, j =>
             {
                 for (int i = 0; i < width; i++)
                     heights[j * width + i] = Sample(noise, s, (i + 0.5f) / width, (j + 0.5f) / height);

@@ -13,11 +13,12 @@ namespace ProcGen.Terraforming
     [DemoScene("TF_Terraforming")]
     public class TerraformingDemo : MonoBehaviour
     {
-        const int Cells = 128;
+        const int GpuCells = 128, CpuCells = 64;
         const float BaseRadius = 0.6f;
 
         TerrainVolume volume;
-        GpuTerrain gpu;
+        GpuTerrain gpu; // null where there are no compute shaders
+        CpuTerrain cpu; // the stand-in there, on a coarser volume
         Material material;
         ShapeBatch shapes;
         OrbitCamera orbit;
@@ -50,18 +51,22 @@ namespace ProcGen.Terraforming
                 orbit.MinDistance = 0.8f;
                 orbit.MaxDistance = 8f;
             }
-            volume = new TerrainVolume(Cells);
-            if (!GpuTerrain.Supported)
+            // -cpuTerrain runs the fallback on a machine that does have compute shaders
+            if (GpuTerrain.Supported && System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-cpuTerrain") < 0)
             {
-                enabled = false;
-                return;
+                volume = new TerrainVolume(GpuCells);
+                gpu = new GpuTerrain(volume);
+                var shader = Shader.Find("Hidden/ProcGen/TerraformSurface");
+                if (shader != null)
+                {
+                    material = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+                    material.SetFloat("_BaseRadius", BaseRadius);
+                }
             }
-            gpu = new GpuTerrain(volume);
-            var shader = Shader.Find("Hidden/ProcGen/TerraformSurface");
-            if (shader != null)
+            else
             {
-                material = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
-                material.SetFloat("_BaseRadius", BaseRadius);
+                volume = new TerrainVolume(CpuCells);
+                cpu = new CpuTerrain(volume, BaseRadius);
             }
             Generate();
             ExampleStrokes();
@@ -71,6 +76,7 @@ namespace ProcGen.Terraforming
         {
             shapes?.Dispose();
             gpu?.Dispose();
+            cpu?.Dispose();
             if (material != null) Destroy(material);
         }
 
@@ -80,7 +86,7 @@ namespace ProcGen.Terraforming
         {
             planetSignature = Signature();
             volume.GeneratePlanet(seed, BaseRadius, noiseStrength, frequency);
-            gpu.Upload();
+            gpu?.Upload();
             strokes = 0;
             cpuMs = gpuMs = -1;
             dirty = true;
@@ -102,7 +108,7 @@ namespace ProcGen.Terraforming
         void Stroke(Vector3 center, float radius, float amount)
         {
             volume.Brush(new NVector3(center.x, center.y, center.z), radius, amount);
-            gpu.Brush(center, radius, amount);
+            gpu?.Brush(center, radius, amount);
             strokes++;
             dirty = true;
         }
@@ -110,7 +116,7 @@ namespace ProcGen.Terraforming
         void Update()
         {
             // One GPU vs CPU timing a second in, so the numbers are on screen without a click
-            if (!timedOnce && Time.timeSinceLevelLoad > 1f) { timedOnce = true; Compare(); }
+            if (gpu != null && !timedOnce && Time.timeSinceLevelLoad > 1f) { timedOnce = true; Compare(); }
             if (Signature() != planetSignature) Generate();
             if (LabInput.KeyDown(Key.R) && !LabInput.Shift) Generate();
             if (LabInput.KeyDown(Key.LeftBracket)) brushRadius = Mathf.Max(0.03f, brushRadius / 1.25f);
@@ -134,7 +140,8 @@ namespace ProcGen.Terraforming
 
             if (dirty)
             {
-                gpu.March();
+                gpu?.March();
+                cpu?.March();
                 dirty = false;
             }
         }
@@ -159,8 +166,8 @@ namespace ProcGen.Terraforming
 
         void LateUpdate()
         {
-            if (gpu == null) return;
-            if (material != null) gpu.Draw(material);
+            if (gpu != null && material != null) gpu.Draw(material);
+            cpu?.Draw();
 
             shapes.Clear();
             if (hasHit)
@@ -182,13 +189,9 @@ namespace ProcGen.Terraforming
         void OnGUI()
         {
             PanelGUI.Begin();
-            PanelGUI.Title("Terraforming", "Editable density, GPU marching cubes");
+            PanelGUI.Title("Terraforming", gpu != null ? "Editable density, GPU marching cubes" : "Editable density, marching cubes on the CPU");
             if (gpu == null)
-            {
-                PanelGUI.Text("This demo needs compute shaders, which this platform does not offer.");
-                PanelGUI.End();
-                return;
-            }
+                PanelGUI.Text("No compute shaders here, so the mesh is rebuilt on the CPU at half the resolution.");
 
             PanelGUI.Header("Planet");
             seed = PanelGUI.IntSlider("Seed", seed, 0, 99);
@@ -202,10 +205,10 @@ namespace ProcGen.Terraforming
             if (PanelGUI.Button("Example strokes")) ExampleStrokes();
 
             PanelGUI.Header("Mesh");
-            PanelGUI.Value("Volume", $"{Cells}³ cells ({volume.Field.Values.Length * 4 / 1048576f:0.0} MB)");
-            PanelGUI.Value("Triangles", $"{gpu.TriangleCount:N0} of {gpu.Capacity:N0}");
-            PanelGUI.Value("Strokes · remeshes", $"{strokes:N0} · {gpu.Meshings:N0}");
-            if (PanelGUI.Button("Time one remesh: GPU vs CPU")) Compare();
+            PanelGUI.Value("Volume", $"{volume.Cells}³ cells ({volume.Field.Values.Length * 4 / 1048576f:0.0} MB)");
+            PanelGUI.Value("Triangles", gpu != null ? $"{gpu.TriangleCount:N0} of {gpu.Capacity:N0}" : $"{cpu.TriangleCount:N0}");
+            PanelGUI.Value("Strokes · remeshes", $"{strokes:N0} · {(gpu?.Meshings ?? cpu.Meshings):N0}");
+            if (gpu != null && PanelGUI.Button("Time one remesh: GPU vs CPU")) Compare();
             if (gpuMs >= 0)
             {
                 PanelGUI.Value("GPU (with read back)", $"{gpuMs:0.0} ms");

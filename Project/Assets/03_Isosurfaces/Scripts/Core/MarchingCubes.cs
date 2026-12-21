@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using ProcGen.Shared;
 
 namespace ProcGen.Isosurfaces
 {
@@ -27,7 +28,7 @@ namespace ProcGen.Isosurfaces
         /// <summary> Fills every sample from a function of position </summary>
         public void Fill(Func<Vector3, float> f)
         {
-            System.Threading.Tasks.Parallel.For(0, NZ, k =>
+            Threads.For(0, NZ, k =>
             {
                 for (int j = 0; j < NY; j++)
                 for (int i = 0; i < NX; i++)
