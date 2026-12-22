@@ -138,6 +138,26 @@ namespace ProcGen.Menu
                 "streets, always at right angles; where two grids meet they bend into each other. Switch between Patchwork, Radial and Grid and " +
                 "compare the detour: how much longer it is to walk by the streets than to fly.",
                 "Chen, Esch, Wonka, Müller & Zhang, \"Interactive Procedural Street Modeling\" (2008); Parish & Müller, \"Procedural Modeling of Cities\" (2001)"),
+
+            new DemoInfo("09", "Dungeon", "Mission Graph · Locks & Keys · Baked Light", Maps,
+                "A dungeon made in the order a designer would: first a mission of locks, keys, shortcuts and one-way drops, then the rooms and corridors to play it in, lit by its torches. Every situation a player can reach is checked, so nobody gets shut in.",
+                "DG_Dungeon",
+                new[] { "Right drag: orbit  ·  Middle drag: move  ·  Wheel: zoom",
+                        "R: another dungeon  ·  G: the mission graph  ·  F: follow the walker",
+                        "Right panel: size, locks, and who walks. As yourself: WASD or arrows" },
+                "The explorer has never been here: it goes to the nearest place not seen yet, meets doors it cannot open and comes back with the key. " +
+                "Compare how much it walks with the shortest way. In the graph, thick lines are locks in the colour of their key and dashed arrows can only be taken one way.",
+                "Joris Dormans, \"Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games\" (2010); Tom Coxon, \"metazelda\""),
+
+            new DemoInfo("10", "Trees", "Space Colonisation · Pipe Model", Terrain,
+                "Trees that grow towards the light. The crown is filled with points, each one pulls the nearest twig, and it is used up when a twig arrives. Thickness, leaves, wind and the four seasons come after.",
+                "TR_Trees",
+                new[] { "Right drag: orbit  ·  Wheel: zoom",
+                        "Space: grow again  ·  R: another tree  ·  L: points of light",
+                        "Right panel: shape of the crown, how far a twig sees, season and wind" },
+                "Watch the points go out as the branches reach them. Plant several trees and give each a colour: they stop where the light of the neighbour starts, " +
+                "as real crowns do. Then let the year go by.",
+                "Runions, Lane & Prusinkiewicz, \"Modeling Trees with a Space Colonization Algorithm\" (2007); Shinozaki et al., pipe model (1964)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

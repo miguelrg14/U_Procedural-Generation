@@ -23,7 +23,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 05 | Planetas procedurales | Lague, *Procedural Planets*, *Solar-System* (`R36`) | Cráteres con ley de potencias, LOD por quadtree en hilos, mapeo cubo-esfera medido |
 | 06 | La Tierra con datos reales | Lague, *Geographical-Adventures* (`R17`); Snyder; Šavrič et al. | Siete proyecciones directa e inversa, Tissot por el jacobiano, distorsión medida |
 | 07 | Generadores de mapas | Práctica de IA (ESNE); Gumin, *WaveFunctionCollapse*; Perlin | Ruido, autómata de cuevas y WFC en un panel; movido desde U_AI_Cookbook |
-| 08 | Ciudad | Chen et al. (2008); Parish & Müller (2001) | Grafo comprobado con Euler, rodeo medido contra 4/π, ventanas sin texturas, tráfico |
+undefined | Chen et al. (2008); Parish & Müller (2001) | Grafo comprobado con Euler, rodeo medido contra 4/π, ventanas sin texturas, tráfico |
 - [01 · Heightmaps](01_Heightmaps.md)
 - [02 · Erosión](02_Erosion.md)
 - [03 · Isosuperficies](03_Isosurfaces.md)
@@ -31,4 +31,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [05 · Planetas](05_Planets.md)
 - [06 · La Tierra](06_Earth.md)
 - [07 · Generadores de mapas](07_MapGenerators.md)
-- [08 · Ciudad](08_City.md)
+undefined(08_City.md)
