@@ -23,7 +23,9 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 05 | Planetas procedurales | Lague, *Procedural Planets*, *Solar-System* (`R36`) | Cráteres con ley de potencias, LOD por quadtree en hilos, mapeo cubo-esfera medido |
 | 06 | La Tierra con datos reales | Lague, *Geographical-Adventures* (`R17`); Snyder; Šavrič et al. | Siete proyecciones directa e inversa, Tissot por el jacobiano, distorsión medida |
 | 07 | Generadores de mapas | Práctica de IA (ESNE); Gumin, *WaveFunctionCollapse*; Perlin | Ruido, autómata de cuevas y WFC en un panel; movido desde U_AI_Cookbook |
-undefined | Chen et al. (2008); Parish & Müller (2001) | Grafo comprobado con Euler, rodeo medido contra 4/π, ventanas sin texturas, tráfico |
+| 08 | Ciudad | Chen et al. (2008); Parish & Müller (2001) | Grafo comprobado con Euler, rodeo medido contra 4/π, ventanas sin texturas, tráfico |
+| 09 | Mazmorra | Dormans (2010); Coxon, *metazelda* | Todas las situaciones comprobadas, explorador que no sabe nada, luz de antorchas calculada |
+| 10 | Árboles | Runions et al. (2007); Shinozaki et al. (1964) | Luz compartida entre árboles, estaciones en el shader, ramificación contrastada con árboles reales |
 - [01 · Heightmaps](01_Heightmaps.md)
 - [02 · Erosión](02_Erosion.md)
 - [03 · Isosuperficies](03_Isosurfaces.md)
@@ -31,4 +33,6 @@ undefined | Chen et al. (2008); Parish & Müller (2001) | Grafo comprobado con E
 - [05 · Planetas](05_Planets.md)
 - [06 · La Tierra](06_Earth.md)
 - [07 · Generadores de mapas](07_MapGenerators.md)
-undefined(08_City.md)
+- [08 · Ciudad](08_City.md)
+- [09 · Mazmorra](09_Dungeon.md)
+- [10 · Árboles](10_Trees.md)
