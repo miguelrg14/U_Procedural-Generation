@@ -4,7 +4,7 @@
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Procedural generation written from scratch in Unity (C#, URP): noise terrain, erosion, isosurfaces, editable planets, the real Earth from data and three classic map generators. All in one project, all started from one menu.
+Procedural generation written from scratch in Unity (C#, URP): noise terrain, erosion, isosurfaces, editable planets, the real Earth from data, three classic map generators and a whole city. All in one project, all started from one menu.
 
 Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague's Coding Adventures. I write it again from zero with my own architecture, tests and measurements, and add something the original does not have.
 
@@ -19,6 +19,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 05 | Cube sphere · power-law craters · quadtree LOD | Procedural planets |
 | 06 | Real elevation and borders · seven map projections · Tissot | Earth from data |
 | 07 | Noise · Cellular automata · Wave function collapse | Map generators |
+| 08 | Tensor field · street graph · plots · procedural windows | City |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -37,6 +38,10 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![The same data on Mercator: round Tissot circles that swell toward the poles, Greenland as large as Africa looks](docs/media/06_earth_mercator.png) | ![An orthographic globe centred on Europe and Africa, with country outlines and the graticule](docs/media/06_earth_globe.png) |
 | **07 · Map Generators (noise)** | **07 · Map Generators (WFC)** |
 | ![An island of fractal noise cut into water, sand, grass, forest and mountain, with the share of each biome in the panel](docs/media/07_map_generators_noise.png) | ![A road network half built by wave function collapse: the glowing blue front is where the fewest tiles are left](docs/media/07_map_generators_wfc.png) |
+| **08 · City (day)** | **08 · City (night)** |
+| ![A city by day: towers by the river, blocks around them and houses with tiled roofs out to the edge](docs/media/08_city_day.png) | ![A radial city by night, with lit windows, shop fronts and streets in rings](docs/media/08_city_night.png) |
+| **08 · City (field)** | **08 · City (streets)** |
+| ![The field of directions as small crosses, with the streets that follow it](docs/media/08_city_field.png) | ![The plan: avenues in orange, streets in grey, quays in blue, and the buildings coloured by height](docs/media/08_city_streets.png) |
 
 ## Highlights
 
@@ -47,6 +52,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Procedural planets (05).** Each cube face is a quadtree: a square splits in four while the camera is closer than a few times its width on the sphere, and the leaves become 32² patches built on worker threads (a missing patch is covered by its nearest built ancestor until it arrives). Patches sample one extra ring of heights, so their normals agree across patch and cube-face borders, and a skirt hides the cracks between levels. The cube is mapped to the sphere by the "spherify" formula: measured on a 64² grid, the largest cell is 1.29× the smallest, against 5.03× for plain normalisation. Shape: continents from 3D fBm, ridged mountains only above the sea, hills, and craters with a flat floor (a smooth max) and a Gaussian rim, sized by inverting a truncated power law N(>r) ∝ r^−2.2 so small craters vastly outnumber large ones. Earth-like, Moon (600 craters) and alien presets.
 - **Earth from data (06).** NASA Visible Earth topography (box-averaged to 1024 × 512) and Natural Earth 1:110m borders, both public domain, packed into two small binary files by a console tool in `Tools/EarthData`. Seven projections are written forward and inverse: plate carrée, Mercator, Lambert cylindrical equal-area, Mollweide (Newton on 2θ + sin 2θ = π sin φ), Equal Earth, orthographic and azimuthal equidistant. The map is drawn by inverting every pixel back to longitude and latitude; borders, graticule and Tissot ellipses go the other way. Each ellipse comes from the singular values of the projection's Jacobian, so the panel measures area scale and angle distortion instead of asserting them: Greenland and Congo are 0.94 : 1 on the sphere, 0.94 on the equal-area maps and 15.4 on Mercator.
 - **Map generators (07).** Three ways to make a map from rules on one grid: fractal Perlin noise cut into biomes (every cell on its own), a cellular automaton that smooths random rock into caves (every cell copies its neighbours) and wave function collapse with 16 road tiles (the lowest-entropy cell is fixed and the tiles that no longer fit are propagated away, so every road connects). Moved here from U_AI_Cookbook, where it started as a university assignment.
+- **City (08).** Five steps, each using only the one before: a field of directions, streets that follow it, the graph where they cross, the blocks it encloses and a building on each plot. A street has a direction but no sense, so directions are added with their angle doubled; otherwise two opposite grids would cancel out. Blocks are the faces of the street graph, which only works if no street passes over another without a corner. Joining corners closer than 5 m kept creating such crossings, and simply repeating it could go on for ever; joining from less far away each time settles it. Euler's formula then holds in all 240 cities tried (3 styles, 2 sizes, 40 seeds), and the blocks cover the city within 2 %. About 40 km of streets and 1,500 buildings are planned in about 0.4 s on a worker thread. Going by the streets is 17–25 % longer than flying; an endless grid would be 4/π, 27 %. Windows are laid by the shader in metres, with no textures, and fade to their average when smaller than a pixel. At night each decides by a hash whether someone is home. 480 cars wander the graph.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `ProcGen.Shared`, and keeps its logic in plain C# under `Scripts/Core` so the EditMode tests run it directly.
 
 ## Tests
@@ -60,6 +66,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `ProcGen.Planets.Tests` | Face frames are right-handed; spherify keeps cells within 1.35× (normalise over 4.5×); faces meet without seams; LOD leaves cover the six faces exactly once and are deeper under the camera than opposite it, six from far away; patches face outward and sit at 1 + height; side-by-side patches share their edge and their normals; an ocean is flat at sea level; craters have a flat floor and a raised rim and fade to nothing; crater sizes follow the power law; the same seed gives the same planet |
 | `ProcGen.Earth.Tests` | Every projection round-trips forward and inverse to 1e-9; known values (Mercator at 45°, Mollweide pole, Equal Earth extents, the hidden far side of the globe); Lambert, Mollweide and Equal Earth keep area 1 everywhere; Mercator is conformal with area 1 / cos²φ; plate carrée stretches 2× at 60°; the data puts sea in the mid-Atlantic and mountains in the Himalaya and the Altiplano; Greenland and Congo come out within 3 % of their official areas, equal-area maps keep their ratio within 1 % and Mercator inflates it over 10× |
 | `ProcGen.MapGenerators.Tests` | WFC always finishes with every road connected and starts with every tile everywhere; an observation propagates to the neighbours; tiles fit only on matching sides; entropy is zero only on decided cells; same seed, same map; noise is deterministic, in range, has every biome and an island has water on its border; the automaton removes isolated cells |
+| `ProcGen.City.Tests` | Opposite grids add up instead of cancelling, and a centre gives rings; the river banks are half its width away; no street crosses another without a corner (Euler's formula) and there are no dead ends; the blocks cover the city within 2 %; only avenues cross the river; splitting, insetting and dividing plots keep their land and give convex pieces; buildings stay off the streets and out of the water; same seed, same city; the detour of a grid is near 4/π; cars stay on their street and keep moving |
 
 ## How to run
 
@@ -88,6 +95,7 @@ Project/                        Unity project
     05_Planets/                 Cube-sphere planets with quadtree LOD
     06_Earth/                   Real elevation and borders through map projections
     07_MapGenerators/           Noise biomes, cave automaton and wave function collapse
+    08_City/                    Streets from a field of directions, blocks, plots, buildings and traffic
 Documentacion/                  Study notes for each demo (Spanish)
 Tools/EarthData/                Console tool that builds the Earth data files from the public-domain sources
 docs/media/                     Screenshots for this README
@@ -100,6 +108,7 @@ docs/media/                     Screenshots for this README
 - William Lorensen and Harvey Cline, "Marching Cubes" (SIGGRAPH 1987); Paul Bourke, "Polygonising a scalar field": demo 03.
 - NASA Visible Earth, "Topography" (public domain); Natural Earth, 1:110m Admin 0 countries (public domain); Bojan Šavrič, Tom Patterson and Bernhard Jenny, "The Equal Earth map projection" (2018); John Snyder, "Map Projections: A Working Manual" (USGS, 1987): demo 06.
 - Maxim Gumin, [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse) (2016); Ken Perlin, "An Image Synthesizer" (SIGGRAPH 1985): demo 07 (my own implementation, with simple tiles).
+- Guoning Chen, Gregory Esch, Peter Wonka, Pascal Müller and Eugene Zhang, "Interactive Procedural Street Modeling" (SIGGRAPH 2008); Yoav Parish and Pascal Müller, "Procedural Modeling of Cities" (SIGGRAPH 2001): demo 08.
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 
 All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).

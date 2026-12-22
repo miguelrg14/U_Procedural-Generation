@@ -127,6 +127,17 @@ namespace ProcGen.Menu
                 "In WFC the glowing blue front is the lowest entropy: the next choice is always next to what is already built. " +
                 "In Caves, move the initial rock across 40% and 52% and watch the caverns join into one or break into pockets.",
                 "Maxim Gumin, \"WaveFunctionCollapse\" (2016); Ken Perlin, \"An Image Synthesizer\" (1985); cave automata as popularised on RogueBasin"),
+
+            new DemoInfo("08", "City", "Tensor Field · Streets · Plots", Maps,
+                "A whole city from one seed: a field of directions, streets that follow it, the blocks they enclose, the plots inside them and a building on each, with a river, bridges, parks and traffic.",
+                "CT_City",
+                new[] { "Right drag: orbit  ·  Middle drag: move  ·  Wheel: from the skyline down to a street",
+                        "R: another city  ·  N: day or night",
+                        "Right panel: how the streets are laid, their spacing, the hour" },
+                "Look at Field, then Streets, then City: each step only uses the one before. Orange and blue strokes are the two families of " +
+                "streets, always at right angles; where two grids meet they bend into each other. Switch between Patchwork, Radial and Grid and " +
+                "compare the detour: how much longer it is to walk by the streets than to fly.",
+                "Chen, Esch, Wonka, Müller & Zhang, \"Interactive Procedural Street Modeling\" (2008); Parish & Müller, \"Procedural Modeling of Cities\" (2001)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
