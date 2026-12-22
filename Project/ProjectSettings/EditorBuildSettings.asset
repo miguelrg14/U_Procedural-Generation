@@ -41,5 +41,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/11_Atlas/Scenes/AT_Atlas.unity
     guid: a976b59370fc29d4caec2cf0999e2ca5
+  - enabled: 1
+    path: Assets/12_Interiors/Scenes/IN_Interiors.unity
+    guid: ce4017d37f7524d47b0046189e0a6148
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -169,6 +169,16 @@ namespace ProcGen.Menu
                 "Change the wind and look at the rain: the woods move to the other side of the mountains, and the rivers and towns with them. " +
                 "Borders often follow ranges and straits though nothing asks them to. The letters are strokes of a broad nib, so the same hand writes along any curve.",
                 "Braun & Willett, \"A very efficient O(n) method to solve stream power\" (2013); Barnes et al., \"Priority-Flood\" (2014)"),
+            new DemoInfo("12", "Interiors", "Floor Plans · Annealing · Furniture", Maps,
+                "A house from the inside. The plan is cut in two again and again, and thousands of orders of cuts are tried until every room has its shape, its door and its window. Then doors, windows and furniture that leaves room to walk, and somebody who lives there.",
+                "IN_Interiors",
+                new[] { "1-3: house, plan, inside  ·  R: another house  ·  N: night",
+                        "Right drag: orbit or look  ·  Wheel: zoom",
+                        "Click the floor: go there",
+                        "Inside: WASD or arrows" },
+                "While it looks, red lines are doors that do not fit yet. Ask for four bedrooms and a study and see how much longer it takes. " +
+                "In the house, follow the sun through the windows over the floor as the hours go by, and at night the lamps that turn on as somebody comes in.",
+                "Wong & Liu, \"A New Algorithm for Floorplan Design\" (1986); Merrell, Schkufza & Koltun, \"Computer-Generated Residential Building Layouts\" (2010)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

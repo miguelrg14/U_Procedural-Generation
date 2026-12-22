@@ -23,6 +23,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 09 | Mission graph · locks and keys · exhaustive check · baked torch light | Dungeon |
 | 10 | Space colonisation · pipe model · seasons in the shader | Trees |
 | 11 | Stream power rivers · rain shadow · realms · names · pen drawing | Atlas |
+| 12 | Slicing floor plans · simulated annealing · furniture with room to walk | Interiors |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -53,6 +54,10 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![Several trees in different colours whose crowns stop where the next one begins](docs/media/10_trees_competition.png) | ![A tree half grown among the points of light it has not reached yet](docs/media/10_trees_growing.png) |
 | **11 · Atlas** | **11 · Atlas (close)** |
 | ![An old map of a land with five realms, mountains, woods, roads and a compass rose](docs/media/11_atlas.png) | ![Close up: hatched mountains, trees, a capital by its river and lettering with thick and thin strokes](docs/media/11_atlas_close.png) |
+| **12 · Interiors** | **12 · Interiors (night)** |
+| ![A house of four bedrooms seen from above with its walls cut, furnished, with the sun coming in through the windows](docs/media/12_interiors.png) | ![The same house at night, with the lamps on in the rooms in use](docs/media/12_interiors_night.png) |
+| **12 · Interiors (plan)** | **12 · Interiors (search)** |
+| ![The floor plan of the house, with the swing of its doors, its windows, its furniture and its measures](docs/media/12_interiors_plan.png) | ![A plan half way through the search: red lines are doors that do not fit yet](docs/media/12_interiors_search.png) |
 
 ## Highlights
 
@@ -67,6 +72,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Dungeon (09).** First the mission and then the place: a graph of rooms, locks, keys, shortcuts and one-way drops grows by areas, each hanging from an earlier one through a door whose key lies at the end of an area that can be reached before. A solver walks every situation (a room and the keys in hand) and then goes back from the boss; whatever it does not meet is a trap. In 3,000 dungeons there were none. An explorer who knows nothing walks 1.6 times the shortest way. Each corner of the mesh adds up the torches it sees, and a texture of 256 × 1 says which rooms have been seen.
 - **Trees (10).** The crown is filled with points of light, each pulls the nearest twig, and it is used up when a twig arrives. Branches that fork and keep apart come out of those three rules. Trees planted together share the points, so their crowns stop where the next begins. Thickness follows the pipe model. The mesh is built once: growth, wind, seasons, falling leaves and snow happen in the shader. Nothing looks for it, but each order of branches has 3.5 to 5.4 times as many as the next, as in real trees.
 - **Atlas (11).** A land and the old map of it. The ground rises and rivers cut it down (stream power), so valleys come out of water alone, and every drop reaches the sea. Wind carries rain from the sea and leaves it on the mountains; behind them it is dry. Towns settle where there is water, harbour and flat ground, realms meet where both take as long to arrive, and each people name things with their own sounds. Then a pen draws everything, in order. The letters are strokes of a broad nib, with no font. No name covers another.
+- **Interiors (12).** A floor plan laid out as chips are: the house is cut in two again and again, the cuts are written as an expression, and small changes to it are tried while it cools down. Rooms can never overlap nor leave gaps, so all the effort goes into what makes a house: a hall that touches every bedroom and the street, a window in each room to live in, sensible shapes. Of 150,000 orders of cuts at random not one is a house without faults; the search finds one in all of 300 houses, in 36 ms with one bedroom and 173 ms with four and a study (.NET; about four times that in the Windows player). Furniture goes against walls and tries places until a body 44 cm wide can still get to every door and to the front of every piece, on the same squares that are used to walk the house. An invisible house with its roof on gives the shade, so the sun comes in through the windows even with the walls cut, and each lamp stays in its room because every vertex knows which one it is in.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `ProcGen.Shared`, and keeps its logic in plain C# under `Scripts/Core` so the EditMode tests run it directly.
 
 ## Tests
@@ -84,6 +90,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `ProcGen.Dungeon.Tests` | Nobody can get trapped in any dungeon, and the solver finds a trap when there is one; every key is reached without the door it opens; an explorer always arrives and never beats the shortest way; rooms do not overlap and the floor is one piece; doors stand in their corridor; light does not go through rock; tension grows inside each area; same seed, same dungeon |
 | `ProcGen.Trees.Tests` | Every crown fills and uses nearly all its light; each piece grows from an earlier one near it; points within reach are used and the rest are not; a branch carries the water of all its children; branching looks like that of real trees; trees together use the light of their neighbours; same seed, same tree; meshes are finite and as long as they should |
 | `ProcGen.Atlas.Tests` | Neighbours are mutual and the triangles cover the map; a contour keeps the higher side on its left; every drop gets to the sea without climbing; rivers grow downstream; it rains less behind the mountains, whichever way the wind blows; every town can be reached from every other; each realm has one capital; no two names are the same and none covers another on the map; same seed, same world |
+| `ProcGen.Interiors.Tests` | Rooms cover the house and never overlap; no house found has a fault, and cuts in any order are over 8 times worse; every door fits and joins the rooms it should; rooms to live in have a window; furniture stays inside, does not overlap and leaves doors free; everything can be reached from the street; nothing needed is missing; ways never cross walls or furniture; the same seed makes the same house |
 
 ## How to run
 
@@ -116,6 +123,7 @@ Project/                        Unity project
     09_Dungeon/                 Missions of locks and keys, their rooms and corridors, and torch light
     10_Trees/                   Trees that grow towards the light, with seasons
     11_Atlas/                   A land with rivers, rain, realms and roads, drawn as an old map
+    12_Interiors/               A house: floor plan, doors, windows, furniture and who lives in it
 Documentacion/                  Study notes for each demo (Spanish)
 Tools/EarthData/                Console tool that builds the Earth data files from the public-domain sources
 docs/media/                     Screenshots for this README
@@ -131,6 +139,7 @@ docs/media/                     Screenshots for this README
 - Guoning Chen, Gregory Esch, Peter Wonka, Pascal Müller and Eugene Zhang, "Interactive Procedural Street Modeling" (SIGGRAPH 2008); Yoav Parish and Pascal Müller, "Procedural Modeling of Cities" (SIGGRAPH 2001): demo 08.
 - Joris Dormans, "Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games" (2010); Tom Coxon, *metazelda*: demo 09.
 - Adam Runions, Brendan Lane and Przemyslaw Prusinkiewicz, "Modeling Trees with a Space Colonization Algorithm" (2007); Shinozaki et al., "A Quantitative Analysis of Plant Form: The Pipe Model Theory" (1964): demo 10.
+- D. F. Wong and C. L. Liu, "A New Algorithm for Floorplan Design" (DAC, 1986); Paul Merrell, Eric Schkufza and Vladlen Koltun, "Computer-Generated Residential Building Layouts" (SIGGRAPH Asia, 2010): demo 12.
 - Jean Braun and Sean Willett, "A very efficient O(n), implicit and parallel method to solve the stream power equation" (2013); Richard Barnes et al., "Priority-Flood" (2014): demo 11.
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 

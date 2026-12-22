@@ -27,6 +27,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 09 | Mazmorra | Dormans (2010); Coxon, *metazelda* | Todas las situaciones comprobadas, explorador que no sabe nada, luz de antorchas calculada |
 | 10 | Árboles | Runions et al. (2007); Shinozaki et al. (1964) | Luz compartida entre árboles, estaciones en el shader, ramificación contrastada con árboles reales |
 | 11 | Atlas | Braun y Willett (2013); Barnes et al. (2014) | Mundo entero por pasos, idiomas propios, mapa dibujado a plumilla con letras de trazo |
+| 12 | Interiores | Wong y Liu (1986); Merrell et al. (2010) | Búsqueda a la vista, muebles que dejan pasar, sol por las ventanas con los muros cortados |
 - [01 · Heightmaps](01_Heightmaps.md)
 - [02 · Erosión](02_Erosion.md)
 - [03 · Isosuperficies](03_Isosurfaces.md)
@@ -38,3 +39,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [09 · Mazmorra](09_Dungeon.md)
 - [10 · Árboles](10_Trees.md)
 - [11 · Atlas](11_Atlas.md)
+- [12 · Interiores](12_Interiors.md)
