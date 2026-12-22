@@ -22,6 +22,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 08 | Tensor field · street graph · plots · procedural windows | City |
 | 09 | Mission graph · locks and keys · exhaustive check · baked torch light | Dungeon |
 | 10 | Space colonisation · pipe model · seasons in the shader | Trees |
+| 11 | Stream power rivers · rain shadow · realms · names · pen drawing | Atlas |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -50,6 +51,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A tree in full leaf](docs/media/10_trees_summer.png) | ![The same tree in autumn, with its leaves falling](docs/media/10_trees_autumn.png) |
 | **10 · Trees (competition)** | **10 · Trees (growing)** |
 | ![Several trees in different colours whose crowns stop where the next one begins](docs/media/10_trees_competition.png) | ![A tree half grown among the points of light it has not reached yet](docs/media/10_trees_growing.png) |
+| **11 · Atlas** | **11 · Atlas (close)** |
+| ![An old map of a land with five realms, mountains, woods, roads and a compass rose](docs/media/11_atlas.png) | ![Close up: hatched mountains, trees, a capital by its river and lettering with thick and thin strokes](docs/media/11_atlas_close.png) |
 
 ## Highlights
 
@@ -63,6 +66,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **City (08).** Five steps, each using only the one before: a field of directions, streets that follow it, the graph where they cross, the blocks it encloses and a building on each plot. A street has a direction but no sense, so directions are added with their angle doubled; otherwise two opposite grids would cancel out. Blocks are the faces of the street graph, which only works if no street passes over another without a corner. Joining corners closer than 5 m kept creating such crossings, and simply repeating it could go on for ever; joining from less far away each time settles it. Euler's formula then holds in all 240 cities tried (3 styles, 2 sizes, 40 seeds), and the blocks cover the city within 2 %. About 40 km of streets and 1,500 buildings are planned in about 0.4 s on a worker thread. Going by the streets is 17–25 % longer than flying; an endless grid would be 4/π, 27 %. Windows are laid by the shader in metres, with no textures, and fade to their average when smaller than a pixel. At night each decides by a hash whether someone is home. 480 cars wander the graph.
 - **Dungeon (09).** First the mission and then the place: a graph of rooms, locks, keys, shortcuts and one-way drops grows by areas, each hanging from an earlier one through a door whose key lies at the end of an area that can be reached before. A solver walks every situation (a room and the keys in hand) and then goes back from the boss; whatever it does not meet is a trap. In 3,000 dungeons there were none. An explorer who knows nothing walks 1.6 times the shortest way. Each corner of the mesh adds up the torches it sees, and a texture of 256 × 1 says which rooms have been seen.
 - **Trees (10).** The crown is filled with points of light, each pulls the nearest twig, and it is used up when a twig arrives. Branches that fork and keep apart come out of those three rules. Trees planted together share the points, so their crowns stop where the next begins. Thickness follows the pipe model. The mesh is built once: growth, wind, seasons, falling leaves and snow happen in the shader. Nothing looks for it, but each order of branches has 3.5 to 5.4 times as many as the next, as in real trees.
+- **Atlas (11).** A land and the old map of it. The ground rises and rivers cut it down (stream power), so valleys come out of water alone, and every drop reaches the sea. Wind carries rain from the sea and leaves it on the mountains; behind them it is dry. Towns settle where there is water, harbour and flat ground, realms meet where both take as long to arrive, and each people name things with their own sounds. Then a pen draws everything, in order. The letters are strokes of a broad nib, with no font. No name covers another.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `ProcGen.Shared`, and keeps its logic in plain C# under `Scripts/Core` so the EditMode tests run it directly.
 
 ## Tests
@@ -79,6 +83,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `ProcGen.City.Tests` | Opposite grids add up instead of cancelling, and a centre gives rings; the river banks are half its width away; no street crosses another without a corner (Euler's formula) and there are no dead ends; the blocks cover the city within 2 %; only avenues cross the river; splitting, insetting and dividing plots keep their land and give convex pieces; buildings stay off the streets and out of the water; same seed, same city; the detour of a grid is near 4/π; cars stay on their street and keep moving |
 | `ProcGen.Dungeon.Tests` | Nobody can get trapped in any dungeon, and the solver finds a trap when there is one; every key is reached without the door it opens; an explorer always arrives and never beats the shortest way; rooms do not overlap and the floor is one piece; doors stand in their corridor; light does not go through rock; tension grows inside each area; same seed, same dungeon |
 | `ProcGen.Trees.Tests` | Every crown fills and uses nearly all its light; each piece grows from an earlier one near it; points within reach are used and the rest are not; a branch carries the water of all its children; branching looks like that of real trees; trees together use the light of their neighbours; same seed, same tree; meshes are finite and as long as they should |
+| `ProcGen.Atlas.Tests` | Neighbours are mutual and the triangles cover the map; a contour keeps the higher side on its left; every drop gets to the sea without climbing; rivers grow downstream; it rains less behind the mountains, whichever way the wind blows; every town can be reached from every other; each realm has one capital; no two names are the same and none covers another on the map; same seed, same world |
 
 ## How to run
 
@@ -110,6 +115,7 @@ Project/                        Unity project
     08_City/                    Streets from a field of directions, blocks, plots, buildings and traffic
     09_Dungeon/                 Missions of locks and keys, their rooms and corridors, and torch light
     10_Trees/                   Trees that grow towards the light, with seasons
+    11_Atlas/                   A land with rivers, rain, realms and roads, drawn as an old map
 Documentacion/                  Study notes for each demo (Spanish)
 Tools/EarthData/                Console tool that builds the Earth data files from the public-domain sources
 docs/media/                     Screenshots for this README
@@ -125,6 +131,7 @@ docs/media/                     Screenshots for this README
 - Guoning Chen, Gregory Esch, Peter Wonka, Pascal Müller and Eugene Zhang, "Interactive Procedural Street Modeling" (SIGGRAPH 2008); Yoav Parish and Pascal Müller, "Procedural Modeling of Cities" (SIGGRAPH 2001): demo 08.
 - Joris Dormans, "Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games" (2010); Tom Coxon, *metazelda*: demo 09.
 - Adam Runions, Brendan Lane and Przemyslaw Prusinkiewicz, "Modeling Trees with a Space Colonization Algorithm" (2007); Shinozaki et al., "A Quantitative Analysis of Plant Form: The Pipe Model Theory" (1964): demo 10.
+- Jean Braun and Sean Willett, "A very efficient O(n), implicit and parallel method to solve the stream power equation" (2013); Richard Barnes et al., "Priority-Flood" (2014): demo 11.
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 
 All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).

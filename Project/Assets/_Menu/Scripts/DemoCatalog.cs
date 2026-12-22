@@ -158,6 +158,17 @@ namespace ProcGen.Menu
                 "Watch the points go out as the branches reach them. Plant several trees and give each a colour: they stop where the light of the neighbour starts, " +
                 "as real crowns do. Then let the year go by.",
                 "Runions, Lane & Prusinkiewicz, \"Modeling Trees with a Space Colonization Algorithm\" (2007); Shinozaki et al., pipe model (1964)"),
+
+            new DemoInfo("11", "Atlas", "Rivers · Rain · Realms · Hand-Drawn Map", Maps,
+                "A whole land and the old map of it. Rivers carve the ground, wind carries rain over the mountains, towns settle where it pays, realms meet where both take as long to arrive, and each people name things in their own tongue. Then a pen draws it all, letters included.",
+                "AT_Atlas",
+                new[] { "R: another world  ·  D: draw it again",
+                        "1-4: ink, realms, height, rain",
+                        "Click a town and then another: the quickest way",
+                        "Right or middle drag: move  ·  Wheel: zoom" },
+                "Change the wind and look at the rain: the woods move to the other side of the mountains, and the rivers and towns with them. " +
+                "Borders often follow ranges and straits though nothing asks them to. The letters are strokes of a broad nib, so the same hand writes along any curve.",
+                "Braun & Willett, \"A very efficient O(n) method to solve stream power\" (2013); Barnes et al., \"Priority-Flood\" (2014)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
