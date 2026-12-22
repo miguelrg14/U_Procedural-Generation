@@ -10,15 +10,15 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 
 ## Demos
 
-| # | Technique | Demo | Status |
-|---|-----------|------|--------|
-| 01 | Value · Perlin · simplex noise · fBm · domain warping | Noise heightmaps | ✅ |
-| 02 | Particle-based hydraulic erosion · mass accounting | Erosion | ✅ |
-| 03 | Marching squares · marching cubes · generated table | Isosurfaces | ✅ |
-| 04 | Editable density · GPU marching cubes · indirect draw | Terraforming | ✅ |
-| 05 | Cube sphere · power-law craters · quadtree LOD | Procedural planets | ✅ |
-| 06 | Real elevation and borders · seven map projections · Tissot | Earth from data | ✅ |
-| 07 | Noise · Cellular automata · Wave function collapse | Map generators | ✅ |
+| # | Technique | Demo |
+|---|-----------|------|
+| 01 | Value · Perlin · simplex noise · fBm · domain warping | Noise heightmaps |
+| 02 | Particle-based hydraulic erosion · mass accounting | Erosion |
+| 03 | Marching squares · marching cubes · generated table | Isosurfaces |
+| 04 | Editable density · GPU marching cubes · indirect draw | Terraforming |
+| 05 | Cube sphere · power-law craters · quadtree LOD | Procedural planets |
+| 06 | Real elevation and borders · seven map projections · Tissot | Earth from data |
+| 07 | Noise · Cellular automata · Wave function collapse | Map generators |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
