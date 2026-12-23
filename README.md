@@ -24,6 +24,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 10 | Space colonisation · pipe model · seasons in the shader | Trees |
 | 11 | Stream power rivers · rain shadow · realms · names · pen drawing | Atlas |
 | 12 | Slicing floor plans · simulated annealing · furniture with room to walk | Interiors |
+| 13 | Drawn houses, walls and paths · details that find their place · pieces that grow | Storybook builder |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -58,6 +59,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A house of four bedrooms seen from above with its walls cut, furnished, with the sun coming in through the windows](docs/media/12_interiors.png) | ![The same house at night, with the lamps on in the rooms in use](docs/media/12_interiors_night.png) |
 | **12 · Interiors (plan)** | **12 · Interiors (search)** |
 | ![The floor plan of the house, with the swing of its doors, its windows, its furniture and its measures](docs/media/12_interiors_plan.png) | ![A plan half way through the search: red lines are doors that do not fit yet](docs/media/12_interiors_search.png) |
+| **13 · Storybook builder** | **13 · Storybook builder (dusk)** |
+| ![A hamlet drawn with a few strokes: a half-timbered house joined to a round stone tower, a garden wall with arches where the paths go through, and cottages](docs/media/13_storybook.png) | ![The same kind of hamlet at dusk, with its windows and lanterns lit](docs/media/13_storybook_night.png) |
 
 ## Highlights
 
@@ -73,6 +76,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Trees (10).** The crown is filled with points of light, each pulls the nearest twig, and it is used up when a twig arrives. Branches that fork and keep apart come out of those three rules. Trees planted together share the points, so their crowns stop where the next begins. Thickness follows the pipe model. The mesh is built once: growth, wind, seasons, falling leaves and snow happen in the shader. Nothing looks for it, but each order of branches has 3.5 to 5.4 times as many as the next, as in real trees.
 - **Atlas (11).** A land and the old map of it. The ground rises and rivers cut it down (stream power), so valleys come out of water alone, and every drop reaches the sea. Wind carries rain from the sea and leaves it on the mountains; behind them it is dry. Towns settle where there is water, harbour and flat ground, realms meet where both take as long to arrive, and each people name things with their own sounds. Then a pen draws everything, in order. The letters are strokes of a broad nib, with no font. No name covers another.
 - **Interiors (12).** A floor plan laid out as chips are: the house is cut in two again and again, the cuts are written as an expression, and small changes to it are tried while it cools down. Rooms can never overlap nor leave gaps, so all the effort goes into what makes a house: a hall that touches every bedroom and the street, a window in each room to live in, sensible shapes. Of 150,000 orders of cuts at random not one is a house without faults; the search finds one in all of 300 houses, in 36 ms with one bedroom and 173 ms with four and a study (.NET; about four times that in the Windows player). Furniture goes against walls and tries places until a body 44 cm wide can still get to every door and to the front of every piece, on the same squares that are used to walk the house. An invisible house with its roof on gives the shade, so the sun comes in through the windows even with the walls cut, and each lamp stays in its room because every vertex knows which one it is in.
+- **Storybook builder (13).** Draw a rectangle, a circle or a line on a meadow and a house, a tower, a wall or a path grows there. Nobody places the details: every stone, tile, window, door and leaf asks whether something else is in its way, and all of them ask again while a house is pulled, so two houses pushed together share a roof line, a path that arrives makes a door, and one that crosses a wall opens an arch. No meshes are cut. Each piece has a name that does not depend on its place, so stretching a house grows only the new tiles. Only what changed and what touches it is built again: about 6 ms for each. A whole hamlet is a few lines of text, which is also how undo, copy and paste work.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `ProcGen.Shared`, and keeps its logic in plain C# under `Scripts/Core` so the EditMode tests run it directly.
 
 ## Tests
@@ -91,6 +95,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `ProcGen.Trees.Tests` | Every crown fills and uses nearly all its light; each piece grows from an earlier one near it; points within reach are used and the rest are not; a branch carries the water of all its children; branching looks like that of real trees; trees together use the light of their neighbours; same seed, same tree; meshes are finite and as long as they should |
 | `ProcGen.Atlas.Tests` | Neighbours are mutual and the triangles cover the map; a contour keeps the higher side on its left; every drop gets to the sea without climbing; rivers grow downstream; it rains less behind the mountains, whichever way the wind blows; every town can be reached from every other; each realm has one capital; no two names are the same and none covers another on the map; same seed, same world |
 | `ProcGen.Interiors.Tests` | Rooms cover the house and never overlap; no house found has a fault, and cuts in any order are over 8 times worse; every door fits and joins the rooms it should; rooms to live in have a window; furniture stays inside, does not overlap and leaves doors free; everything can be reached from the street; nothing needed is missing; ways never cross walls or furniture; the same seed makes the same house |
+| `ProcGen.Storybook.Tests` | No door nor window of 60 hamlets is covered or touches another; a path makes one door where it arrives and two when it goes through; 200 walls crossed by a path have one arch, in its place; a house made taller keeps its pieces and only the new ones grow; plans survive being text, and 2,000 damaged texts never break the reader; undo and redo give back the same |
 
 ## How to run
 
@@ -124,6 +129,7 @@ Project/                        Unity project
     10_Trees/                   Trees that grow towards the light, with seasons
     11_Atlas/                   A land with rivers, rain, realms and roads, drawn as an old map
     12_Interiors/               A house: floor plan, doors, windows, furniture and who lives in it
+    13_Storybook/               Houses, towers, walls and paths drawn by hand, and details that find their place
 Documentacion/                  Study notes for each demo (Spanish)
 Tools/EarthData/                Console tool that builds the Earth data files from the public-domain sources
 docs/media/                     Screenshots for this README

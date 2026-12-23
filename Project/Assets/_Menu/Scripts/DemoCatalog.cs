@@ -179,6 +179,15 @@ namespace ProcGen.Menu
                 "While it looks, red lines are doors that do not fit yet. Ask for four bedrooms and a study and see how much longer it takes. " +
                 "In the house, follow the sun through the windows over the floor as the hours go by, and at night the lamps that turn on as somebody comes in.",
                 "Wong & Liu, \"A New Algorithm for Floorplan Design\" (1986); Merrell, Schkufza & Koltun, \"Computer-Generated Residential Building Layouts\" (2010)"),
+            new DemoInfo("13", "Storybook Builder", "Procedural Building · Pieces that Find their Place", Maps,
+                "Draw a rectangle and a cottage grows; draw a line and there is a wall. Tiles, stones, windows, doors, arches and ivy are not placed by anybody: each one asks what is around it, and all of them ask again while you pull.",
+                "SB_Storybook",
+                new[] { "1-6: shape, house, tower, wall, path, erase  ·  Left drag: draw or pull",
+                        "Q, E: turn  ·  R: roof  ·  F: walls  ·  C: colours  ·  X: take away",
+                        "Z: undo  ·  G: another hamlet  ·  Right drag: orbit  ·  Wheel: zoom" },
+                "Push one house into another: windows that would be covered close, and the tiles of both roofs meet. " +
+                "Draw a path up to a wall to make a door, or through a garden wall to open an arch. Trees and grass get out of the way, and come back.",
+                "Tiny Glade (Pounce Light), for the idea of details that answer to the drawing"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
