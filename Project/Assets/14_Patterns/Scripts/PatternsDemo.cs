@@ -142,7 +142,7 @@ namespace ProcGen.Patterns
 
         void Hands(float dt)
         {
-            holding = false; if (LabInput.MouseOverPanel || firing) return; far = Mathf.Clamp(far * Mathf.Exp(-LabInput.Scroll * 0.08f), 4f, 12f); if (LabInput.RightHeld) { turn += LabInput.MouseDelta.x * 0.008f; high = Mathf.Clamp(high - LabInput.MouseDelta.y * 0.004f, 0.9f, 2.2f); holding = true; }
+            holding = false; if (LabInput.MouseOverPanel || firing) return; far = Mathf.Clamp(far * Mathf.Exp(-LabInput.Scroll * 0.08f), 4f, 12f); if (LabInput.RightHeld) { turn += LabInput.Look.x * 0.008f; high = Mathf.Clamp(high - LabInput.Look.y * 0.004f, 0.9f, 2.2f); holding = true; }
             if (!LabInput.LeftHeld || LabInput.MousePosition.x < PanelGUI.LeftInset) { grabX = float.NaN; return; } var ray = cam.ScreenPointToRay(LabInput.MousePosition);
             if (view != View.Pot)
             {

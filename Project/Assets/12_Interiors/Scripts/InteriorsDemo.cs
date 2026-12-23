@@ -145,7 +145,7 @@ namespace ProcGen.Interiors
             float pace = 1.25f; Vector2 want = Vector2.zero;
             if (view == View.Inside)
             {
-                if (LabInput.RightHeld) { var d = LabInput.MouseDelta; lookYaw += d.x * 0.22f; lookPitch = Mathf.Clamp(lookPitch - d.y * 0.22f, -70f, 70f); }
+                if (LabInput.RightHeld) { var d = LabInput.Look; lookYaw += d.x * 0.22f; lookPitch = Mathf.Clamp(lookPitch - d.y * 0.22f, -70f, 70f); }
                 float x = Axis(Key.A, Key.LeftArrow, Key.D, Key.RightArrow), y = Axis(Key.S, Key.DownArrow, Key.W, Key.UpArrow); var turn = Quaternion.Euler(0f, lookYaw, 0f) * new Vector3(x, 0f, y); want = Vector2.ClampMagnitude(new Vector2(turn.x, turn.z), 1f); pace = 2.1f;
                 if (want != Vector2.zero) { path.Clear(); wait = 6f; }
             }
