@@ -139,7 +139,7 @@ Shader "Hidden/ProcGen/Storybook"
                 }
                 else
                 {
-                    int kind = (int)round(i.kind.x); if (kind == 7) return half4(lerp(half3(0.25, 0.13, 0.02), i.color.rgb * (0.9 + _Glow * 0.08), smoothstep(0.3, 0.45, dot(n, view))), 1);
+                    int kind = (int)round(i.kind.x); if (kind == 7) { clip(dot(n, view)); return half4(lerp(half3(0.25, 0.13, 0.02), i.color.rgb * (0.9 + _Glow * 0.08), smoothstep(0.3, 0.45, dot(n, view))), 1); }
                     albedo = i.color.rgb * i.color.rgb;
                     if (kind == 2)
                     {

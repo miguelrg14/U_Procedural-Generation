@@ -61,6 +61,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![The floor plan of the house, with the swing of its doors, its windows, its furniture and its measures](docs/media/12_interiors_plan.png) | ![A plan half way through the search: red lines are doors that do not fit yet](docs/media/12_interiors_search.png) |
 | **13 · Storybook builder** | **13 · Storybook builder (dusk)** |
 | ![A hamlet drawn with a few strokes: a half-timbered house joined to a round stone tower, a garden wall with arches where the paths go through, and cottages](docs/media/13_storybook.png) | ![The same kind of hamlet at dusk, with its windows and lanterns lit](docs/media/13_storybook_night.png) |
+| **13 · Storybook builder (editing)** | |
+| ![A house with yellow knobs on its sides and over its roof, ready to be pulled](docs/media/13_storybook_edit.png) | |
 
 ## Highlights
 
@@ -146,6 +148,7 @@ docs/media/                     Screenshots for this README
 - Joris Dormans, "Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games" (2010); Tom Coxon, *metazelda*: demo 09.
 - Adam Runions, Brendan Lane and Przemyslaw Prusinkiewicz, "Modeling Trees with a Space Colonization Algorithm" (2007); Shinozaki et al., "A Quantitative Analysis of Plant Form: The Pipe Model Theory" (1964): demo 10.
 - D. F. Wong and C. L. Liu, "A New Algorithm for Floorplan Design" (DAC, 1986); Paul Merrell, Eric Schkufza and Vladlen Koltun, "Computer-Generated Residential Building Layouts" (SIGGRAPH Asia, 2010): demo 12.
+- Pounce Light, *Tiny Glade* (2024): the idea of details that answer to what is drawn, in demo 13. Nothing of the game is used.
 - Jean Braun and Sean Willett, "A very efficient O(n), implicit and parallel method to solve the stream power equation" (2013); Richard Barnes et al., "Priority-Flood" (2014): demo 11.
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 
