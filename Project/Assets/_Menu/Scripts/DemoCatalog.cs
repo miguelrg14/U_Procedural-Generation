@@ -188,6 +188,14 @@ namespace ProcGen.Menu
                 "Push one house into another: windows that would be covered close, and the tiles of both roofs meet. " +
                 "Draw a path up to a wall to make a door, or through a garden wall to open an arch. Trees and grass get out of the way, and come back.",
                 "Tiny Glade (Pounce Light), for the idea of details that answer to the drawing"),
+            new DemoInfo("14", "Living Patterns", "Reaction-Diffusion · Automata · Slime Mould", Maps,
+                "A pottery where nobody paints. The glaze of each pot grows by itself: from two substances that spread at different speeds, from cells that look at two rings around them, or from thousands of walkers that follow their own trails.",
+                "PT_Patterns",
+                new[] { "G: what grows  ·  N: another one  ·  1, 2, 3: add, wipe, shape the clay with the left button  ·  C: colours",
+                        "F: fire it  ·  P: another pot  ·  V: flat  ·  Right drag: turn it  ·  Wheel: zoom  ·  R: start again  ·  Space: stop" },
+                "Open the map: every reaction there is, in one picture, with spots, mazes and holes next to each other. Click anywhere and that is what grows on the pot. " +
+                "With the rings, look for another rule: most numbers give nothing, and one in seven gives something worth firing.",
+                "Alan Turing, \"The Chemical Basis of Morphogenesis\" (1952); John Pearson, \"Complex Patterns in a Simple System\" (1993); Jeff Jones, \"Characteristics of Pattern Formation and Evolution in Approximations of Physarum Transport Networks\" (2010)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

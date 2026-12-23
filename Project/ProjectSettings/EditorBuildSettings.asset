@@ -47,5 +47,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/13_Storybook/Scenes/SB_Storybook.unity
     guid: 7eb19db69a0b1de41be4f3b2d9bdd7b5
+  - enabled: 1
+    path: Assets/14_Patterns/Scenes/PT_Patterns.unity
+    guid: e4b7b3b133f20514cbce14d3ba4a763d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
