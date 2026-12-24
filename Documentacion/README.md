@@ -30,6 +30,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 12 | Interiores | Wong y Liu (1986); Merrell et al. (2010) | Búsqueda a la vista, muebles que dejan pasar, sol por las ventanas con los muros cortados |
 | 13 | Constructor de cuento | *Tiny Glade* (2024), solo la idea | Escrito desde cero: sin operaciones booleanas, piezas con nombre propio que crecen, deshacer y compartir como texto |
 | 14 | Patrones vivos | Turing (1952); Pearson (1993); Jones (2010); vídeos de Sebastian Lague, solo la idea | Escrito desde cero: sin compute shaders, versión de referencia en C#, caza de reglas, vasijas al torno |
+| 15 | Crónica | Grinblat y Bucklew (2017); Ryan (2018); Rosenfelder | Historia con causas, idiomas que cambian, mapa en pergamino, cuentos elegidos solos, sobre la tierra de la demo 11 |
 - [01 · Heightmaps](01_Heightmaps.md)
 - [02 · Erosión](02_Erosion.md)
 - [03 · Isosuperficies](03_Isosurfaces.md)
@@ -44,3 +45,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [12 · Interiores](12_Interiors.md)
 - [13 · Constructor de cuento](13_Storybook.md)
 - [14 · Patrones vivos](14_Patterns.md)
+- [15 · Crónica](15_Chronicle.md)

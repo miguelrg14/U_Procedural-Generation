@@ -50,5 +50,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/14_Patterns/Scenes/PT_Patterns.unity
     guid: e4b7b3b133f20514cbce14d3ba4a763d
+  - enabled: 1
+    path: Assets/15_Chronicle/Scenes/CH_Chronicle.unity
+    guid: 0b748b095dfac7e4e8807f8083284a27
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

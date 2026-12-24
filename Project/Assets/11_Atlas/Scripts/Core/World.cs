@@ -47,7 +47,8 @@ namespace ProcGen.Atlas
         readonly Heap heap = new Heap();
         readonly float offsetX, offsetY;
 
-        public World(AtlasSettings settings, float step = 1f)
+        /// <param name="later">Do not make it yet: whoever asks runs <see cref="Make"/> a step at a time</param>
+        public World(AtlasSettings settings, float step = 1f, bool later = false)
         {
             Settings = settings;
             random = new System.Random(settings.Seed);
@@ -57,13 +58,22 @@ namespace ProcGen.Atlas
             Shape = new float[n]; Height = new float[n]; Rain = new float[n]; Flow = new float[n]; Coast = new float[n];
             Down = new int[n]; Realm = new int[n]; Land = new bool[n];
             RealmNames = new string[settings.Realms];
-            Outline();
-            Carve();
-            Weather();
+            if (later) return;
+            var making = Make();
+            while (making.MoveNext()) { }
+        }
+
+        /// <summary> The same world in the same order, stopping between steps so that a picture can be shown </summary>
+        public System.Collections.IEnumerator Make()
+        {
+            Outline(); yield return null;
+            var cutting = Carve();
+            while (cutting.MoveNext()) yield return null;
+            Weather(); yield return null;
             Flood(Rain);
-            FindRivers();
-            Settle();
-            Divide();
+            FindRivers(); yield return null;
+            Settle(); yield return null;
+            Divide(); yield return null;
             Name();
             Connect();
         }
@@ -199,7 +209,7 @@ namespace ProcGen.Atlas
         List<int> lastOrder;
 
         /// <summary> The land rises and the rivers cut it, more where they carry more water: valleys come out of that alone </summary>
-        void Carve()
+        System.Collections.IEnumerator Carve()
         {
             int n = Web.Count;
             var rise = new float[n]; var even = new float[n];
@@ -223,6 +233,7 @@ namespace ProcGen.Atlas
                     float f = cut * Mathf.Sqrt(Flow[i]) / Vector2.Distance(Web.At[i], Web.At[to]) * 1f;
                     Height[i] = (Height[i] + 0.1f * rise[i] + f * (Land[to] ? Height[to] : 0f)) / (1f + f);
                 }
+                if (pass % 4 == 3) yield return null;
             }
             // Loose ground slides: no needle of a single point
             for (int pass = 0; pass < 2; pass++)

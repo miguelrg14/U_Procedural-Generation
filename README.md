@@ -26,6 +26,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 12 | Slicing floor plans · simulated annealing · furniture with room to walk | Interiors |
 | 13 | Drawn houses, walls and paths · details that find their place · pieces that grow | Storybook builder |
 | 14 | Reaction-diffusion · automata that look at two rings · slime mould · glaze on pots | Living patterns |
+| 15 | Causal history simulation · sound changes · parchment map · story picking | Chronicle |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -68,6 +69,10 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A bowl on a wheel with glaze like the coat of a leopard, and a shelf behind with six more pots, each with a pattern of its own](docs/media/14_patterns.png) | ![A square tile where solid colour turns into holes, mazes, stripes and spots from left to right](docs/media/14_patterns_map.png) |
 | **14 · Living patterns (slime mould)** | **14 · Living patterns (rings)** |
 | ![A jar with veins of three colours that keep away from each other](docs/media/14_patterns_slime.png) | ![A jar covered by black and white stripes like a fingerprint](docs/media/14_patterns_rings.png) |
+| **15 · Chronicle** | **15 · Chronicle (why)** |
+| ![An old map on parchment with realms painted in colour, towns named along coasts and rivers, and coats of arms over the capitals](docs/media/15_chronicle.png) | ![The same map with eight numbered causes joined by red arrows, and their sentences above](docs/media/15_chronicle_why.png) |
+| **15 · Chronicle (a story)** | **15 · Chronicle (family tree)** |
+| ![A step of a story: one sentence above the map, which has moved to the town it happened in](docs/media/15_chronicle_story.png) | ![A family tree of rulers in five generations, each with a coat of arms](docs/media/15_chronicle_tree.png) |
 
 ## Highlights
 
@@ -85,6 +90,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Interiors (12).** A floor plan laid out as chips are: the house is cut in two again and again, the cuts are written as an expression, and small changes to it are tried while it cools down. Rooms can never overlap nor leave gaps, so all the effort goes into what makes a house: a hall that touches every bedroom and the street, a window in each room to live in, sensible shapes. Of 150,000 orders of cuts at random not one is a house without faults; the search finds one in all of 300 houses, in 36 ms with one bedroom and 173 ms with four and a study (.NET; about four times that in the Windows player). Furniture goes against walls and tries places until a body 44 cm wide can still get to every door and to the front of every piece, on the same squares that are used to walk the house. An invisible house with its roof on gives the shade, so the sun comes in through the windows even with the walls cut, and each lamp stays in its room because every vertex knows which one it is in.
 - **Storybook builder (13).** Draw a rectangle, a circle or a line on a meadow and a house, a tower, a wall or a path grows there. Nobody places the details: every stone, tile, window, door and leaf asks whether something else is in its way, and all of them ask again while a house is pulled, so two houses pushed together share a roof line, a path that arrives makes a door, and one that crosses a wall opens an arch. No meshes are cut. Each piece has a name that does not depend on its place, so stretching a house grows only the new tiles. Only what changed and what touches it is built again: about 6 ms for each. A whole hamlet is a few lines of text, which is also how undo, copy and paste work.
 - **Living patterns (14).** A pottery where the glaze grows by itself, in three ways. Two substances that spread at different speeds (Gray and Scott) give spots, stripes, mazes or holes with only two numbers changed, and a map shows all of them at once: click a place and it grows on the pot. Cells that look at two rings around them follow rules made out of a number; most of them die or fill everything, so the demo tries one in each frame until one makes shapes, about one in seven. 65,536 walkers that follow their own trails draw veins, and three rival kinds never share the same ground. Everything runs on the graphics card without compute shaders, so it also works in a browser, and a plain C# version of the same rules checks it: the worst difference in the reaction after 400 steps is under a millionth, and the rings do not differ in a single cell.
+- **Chronicle (15).** A small continent with a past. Peoples settle it and four centuries are lived one year at a time: towns grow as far as their ground feeds them, crowns pass to heirs, wars start for a reason and end with a result, plagues travel the roads, crowns and banners change hands and get lost. Every event keeps what caused it, so any of them answers **why?** with a chain drawn on the map, and a story picker strings together the most eventful chains. Each people names towns, rivers and children with its own sounds, and the names drift as the tongue changes. The map is parchment painted by a shader, with ink on top and no name over another. The land comes from the atlas (11); 400 years take about 150 ms in .NET.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `ProcGen.Shared`, and keeps its logic in plain C# under `Scripts/Core` so the EditMode tests run it directly.
 
 ## Tests
@@ -105,6 +111,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `ProcGen.Interiors.Tests` | Rooms cover the house and never overlap; no house found has a fault, and cuts in any order are over 8 times worse; every door fits and joins the rooms it should; rooms to live in have a window; furniture stays inside, does not overlap and leaves doors free; everything can be reached from the street; nothing needed is missing; ways never cross walls or furniture; the same seed makes the same house |
 | `ProcGen.Storybook.Tests` | No door nor window of 60 hamlets is covered or touches another; a path makes one door where it arrives and two when it goes through; 200 walls crossed by a path have one arch, in its place; a house made taller keeps its pieces and only the new ones grow; plans survive being text, and 2,000 damaged texts never break the reader; undo and redo give back the same |
 | `ProcGen.Patterns.Tests` | The same two substances give spots, a maze or nothing; leaning turns the stripes; patterns have no seam where they close around the pot; the rules kept by the hunt make shapes; slime gathers into veins and rivals share under 15% of the ground; pots close, and the mouse finds the right place on 30 of them; with a graphics card, its reaction, its rings and its walkers are the same as those of the C# reference |
+| `ProcGen.Chronicle.Tests` | Same seed, same history; over many seeds nobody acts before birth or after death, parents are of a sensible age, each object has one holder, towns are on land, realms hold only what they took, causes come before effects and no one is lost from the count; every sentence is complete; names of one tongue are closer to each other than to those of another; stories are chains of real causes; no label covers another; any year is reached within a time limit and equals playing up to it |
 
 ## How to run
 
@@ -140,6 +147,7 @@ Project/                        Unity project
     12_Interiors/               A house: floor plan, doors, windows, furniture and who lives in it
     13_Storybook/               Houses, towers, walls and paths drawn by hand, and details that find their place
     14_Patterns/                Glaze that grows on pots: reaction-diffusion, two-ring automata and slime mould
+    15_Chronicle/               A land with a past: history by simulation, its languages, its old map and its stories
 Documentacion/                  Study notes for each demo (Spanish)
 Tools/EarthData/                Console tool that builds the Earth data files from the public-domain sources
 docs/media/                     Screenshots for this README
@@ -158,6 +166,7 @@ docs/media/                     Screenshots for this README
 - D. F. Wong and C. L. Liu, "A New Algorithm for Floorplan Design" (DAC, 1986); Paul Merrell, Eric Schkufza and Vladlen Koltun, "Computer-Generated Residential Building Layouts" (SIGGRAPH Asia, 2010): demo 12.
 - Pounce Light, *Tiny Glade* (2024): the idea of details that answer to what is drawn, in demo 13. Nothing of the game is used.
 - Alan Turing, "The Chemical Basis of Morphogenesis" (1952); John Pearson, "Complex Patterns in a Simple System" (1993); Jeff Jones, "Characteristics of Pattern Formation and Evolution in Approximations of Physarum Transport Networks" (2010); Sebastian Lague's videos on slime, reaction-diffusion and cellular automata: the ideas in demo 14. Everything is written from scratch.
+- Joey Grinblat and C. Brian Bucklew, "Subverting historical cause and effect: generation of mythic biographies" (FDG, 2017); James Ryan, "Curating Simulated Storyworlds" (2018); Mark Rosenfelder, "The Language Construction Kit": ideas behind demo 15.
 - Jean Braun and Sean Willett, "A very efficient O(n), implicit and parallel method to solve the stream power equation" (2013); Richard Barnes et al., "Priority-Flood" (2014): demo 11.
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 

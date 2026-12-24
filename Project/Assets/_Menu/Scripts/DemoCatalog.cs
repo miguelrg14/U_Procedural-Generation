@@ -196,6 +196,15 @@ namespace ProcGen.Menu
                 "Open the map: every reaction there is, in one picture, with spots, mazes and holes next to each other. Click anywhere and that is what grows on the pot. " +
                 "With the rings, look for another rule: most numbers give nothing, and one in seven gives something worth firing.",
                 "Alan Turing, \"The Chemical Basis of Morphogenesis\" (1952); John Pearson, \"Complex Patterns in a Simple System\" (1993); Jeff Jones, \"Characteristics of Pattern Formation and Evolution in Approximations of Physarum Transport Networks\" (2010)"),
+            new DemoInfo("15", "Chronicle", "Generated History · Causes · Old Map", Maps,
+                "A world with a past. Peoples settle a small continent and four hundred years go by, one at a time: towns grow and starve, crowns pass, wars have reasons and results, plagues travel the roads. Then walk the years on the map and ask anything why.",
+                "CH_Chronicle",
+                new[] { "Space: play or pause  ·  Arrows: one year (Shift: 25)  ·  T: tell me a story  ·  R: new world",
+                        "Click a town, a realm or a name: its page  ·  why?: the chain of causes, drawn on the map",
+                        "1-5: realms, tongues, people, trade, faith  ·  Right drag: move  ·  Wheel: zoom" },
+                "Ask for a story and follow it over the map. Open a ruler and their family tree, or a crown and everyone who has held it. " +
+                "Watch the names: they drift as the tongues change, and a town held long by strangers is renamed by them.",
+                "Grinblat & Bucklew, \"Subverting historical cause and effect\" (2017); Ryan, \"Curating Simulated Storyworlds\" (2018); Rosenfelder, \"The Language Construction Kit\""),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

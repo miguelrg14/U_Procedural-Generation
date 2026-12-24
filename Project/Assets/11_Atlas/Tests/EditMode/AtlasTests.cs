@@ -186,5 +186,27 @@ namespace ProcGen.Atlas.Tests
             Assert.That(b.Height, Is.EqualTo(a.Height));
             for (int i = 0; i < a.Towns.Count; i++) Assert.That(b.Towns[i].Name, Is.EqualTo(a.Towns[i].Name));
         }
+
+        [Test]
+        public void AWorldMadeInSteps_IsTheSameAsOneMadeAtOnce()
+        {
+            var a = Of(9); var s = AtlasSettings.Default; s.Seed = 9;
+            var b = new World(s, later: true);
+            Assert.That(b.Towns, Is.Empty, "nothing is made until asked");
+            int steps = 0;
+            var making = b.Make();
+            while (making.MoveNext()) steps++;
+            Assert.That(steps, Is.GreaterThan(8));
+            Assert.That(b.Height, Is.EqualTo(a.Height));
+            Assert.That(b.Rain, Is.EqualTo(a.Rain));
+            Assert.That(b.Flow, Is.EqualTo(a.Flow));
+            Assert.That(b.Down, Is.EqualTo(a.Down));
+            Assert.That(b.Realm, Is.EqualTo(a.Realm));
+            Assert.That(b.SeaName, Is.EqualTo(a.SeaName));
+            Assert.That(b.Towns.Count, Is.EqualTo(a.Towns.Count));
+            for (int i = 0; i < a.Towns.Count; i++) { Assert.That(b.Towns[i].Name, Is.EqualTo(a.Towns[i].Name)); Assert.That(b.Towns[i].Node, Is.EqualTo(a.Towns[i].Node)); }
+            Assert.That(b.Roads.Count, Is.EqualTo(a.Roads.Count));
+            for (int i = 0; i < a.Roads.Count; i++) Assert.That(b.Roads[i].Nodes, Is.EqualTo(a.Roads[i].Nodes));
+        }
     }
 }
